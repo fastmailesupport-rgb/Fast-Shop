@@ -3,44 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fast Mail Shop - 3D Digital Store</title>
+    <title>Fast Shop - 3D Digital Store</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            /* Color Palette matched from your reference image */
-            --bg-main: #eaf5f5;
-            --bg-gradient: linear-gradient(160deg, #e6f4f4 0%, #f4fafa 50%, #e1f0f0 100%);
+            --bg-dark: #eaf4f5;
+            --bg-gradient: linear-gradient(145deg, #f3fafb 0%, #e1f0f2 55%, #d6eaed 100%);
             --card-bg: #ffffff;
-            --card-top-mint: linear-gradient(145deg, #dff0f0 0%, #cce5e6 100%);
-            --card-top-warm: linear-gradient(145deg, #f3ece7 0%, #e7dfd8 100%);
-            --primary-teal: #5d959b;
-            --primary-teal-dark: #43767c;
-            --primary-teal-light: #7ab3b9;
-            --btn-3d-gradient: linear-gradient(180deg, #6ba3a9 0%, #52898f 100%);
-            --accent-orange: #ea7828;
-            --accent-green: #22a055;
-            --border-light: rgba(255, 255, 255, 0.9);
-            --border-teal: #cde0e2;
-            --text-main: #182b2e;
-            --text-muted: #617c80;
-            
-            /* 3D Shadows & Depth */
-            --shadow-3d-card: 
-                0 10px 20px -5px rgba(45, 92, 97, 0.12),
-                0 4px 8px -2px rgba(45, 92, 97, 0.06),
-                inset 0 2px 1px rgba(255, 255, 255, 0.95);
-            --shadow-3d-hover: 
-                0 18px 30px -8px rgba(45, 92, 97, 0.2),
-                0 6px 12px -3px rgba(45, 92, 97, 0.1),
-                inset 0 2px 2px rgba(255, 255, 255, 1);
-            --shadow-3d-pill:
-                0 6px 14px rgba(67, 118, 124, 0.15),
-                inset 0 2px 1px rgba(255, 255, 255, 0.9);
-            --shadow-3d-btn:
-                0 5px 0 #39666b,
-                0 10px 18px rgba(57, 102, 107, 0.32),
-                inset 0 1px 1px rgba(255, 255, 255, 0.45);
+            --card-tint: linear-gradient(165deg, #ffffff 0%, #f2fafb 100%);
+            --primary-glow: #4c828c;
+            --secondary-glow: #2f6670;
+            --accent-orange: #ff6a00;
+            --btn-gradient: linear-gradient(180deg, #5d95a0 0%, #3d727c 100%);
+            --btn-3d-shadow: 0 4px 0 #264c54, 0 8px 16px rgba(47, 102, 112, 0.25);
+            --border-color: #cfe4e8;
+            --text-main: #183238;
+            --text-muted: #5b7880;
+            --card-3d-shadow: 0 7px 0 #c6dfe4, 0 14px 24px rgba(24, 50, 56, 0.08);
         }
 
         * {
@@ -48,30 +28,28 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Poppins', sans-serif;
-            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background: var(--bg-main);
+            background: var(--bg-dark);
             background-image: var(--bg-gradient);
             color: var(--text-main);
             min-height: 100vh;
             padding-bottom: 105px;
+            transition: all 0.3s ease;
             perspective: 1200px;
-            overflow-x: hidden;
         }
 
-        /* 3D GLASS HEADER */
+        /* 3D HEADER */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 14px 5%;
-            background: rgba(234, 245, 245, 0.85);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1.5px solid var(--border-light);
-            box-shadow: 0 6px 20px rgba(45, 92, 97, 0.08);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--border-color);
+            box-shadow: 0 6px 20px rgba(47, 102, 112, 0.08);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -80,29 +58,20 @@
         .user-greeting {
             display: flex;
             align-items: center;
-            gap: 11px;
-        }
-
-        .avatar-3d-ring {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            padding: 2.5px;
-            background: linear-gradient(135deg, #6ba3a9, #2b4c50);
-            box-shadow: 0 5px 12px rgba(45, 92, 97, 0.25), inset 0 1px 2px rgba(255,255,255,0.8);
-            flex-shrink: 0;
+            gap: 12px;
         }
 
         .user-avatar {
-            width: 100%;
-            height: 100%;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
+            border: 2.5px solid var(--primary-glow);
+            box-shadow: 0 4px 0 #b4d4da, 0 6px 12px rgba(0, 0, 0, 0.12);
             object-fit: cover;
-            display: block;
         }
 
-        .user-greeting h4 { font-size: 11px; color: var(--text-muted); font-weight: 500; }
-        .user-greeting h2 { font-size: 15.5px; color: var(--text-main); font-weight: 700; letter-spacing: -0.2px; }
+        .user-greeting h4 { font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+        .user-greeting h2 { font-size: 16px; color: var(--text-main); font-weight: 700; }
 
         .header-right {
             display: flex;
@@ -111,26 +80,30 @@
         }
 
         .currency-quick-toggle {
-            background: linear-gradient(180deg, #ffffff 0%, #e6f2f3 100%);
-            border: 1px solid var(--border-teal);
-            color: var(--primary-teal-dark);
+            background: linear-gradient(180deg, #ffffff 0%, #e4f2f4 100%);
+            border: 1.5px solid var(--border-color);
+            color: var(--secondary-glow);
             padding: 6px 12px;
             border-radius: 50px;
             font-size: 11.5px;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 3px 0 #bfd6d8, 0 5px 10px rgba(45, 92, 97, 0.1);
-            transition: all 0.15s ease;
+            box-shadow: 0 3px 0 #bfd9de, 0 5px 10px rgba(0,0,0,0.06);
+            transition: 0.15s ease;
+        }
+        .currency-quick-toggle:hover {
+            background: var(--btn-gradient);
+            color: #fff;
         }
         .currency-quick-toggle:active {
             transform: translateY(2px);
-            box-shadow: 0 1px 0 #bfd6d8;
+            box-shadow: 0 1px 0 #264c54;
         }
 
         .wallet-pill {
-            background: linear-gradient(180deg, #ffffff 0%, #e8f4f4 100%);
-            border: 1px solid var(--border-teal);
-            padding: 6px 13px;
+            background: linear-gradient(180deg, #ffffff 0%, #e6f3f5 100%);
+            border: 1.5px solid var(--border-color);
+            padding: 6px 12px;
             border-radius: 50px;
             display: flex;
             align-items: center;
@@ -138,15 +111,15 @@
             font-weight: 700;
             font-size: 13px;
             color: var(--text-main);
-            box-shadow: var(--shadow-3d-pill);
+            box-shadow: 0 3px 0 #bfd9de, 0 5px 10px rgba(0,0,0,0.05);
         }
-        .wallet-pill i { color: var(--primary-teal); filter: drop-shadow(0 2px 3px rgba(93,149,155,0.3)); }
+        .wallet-pill i { color: var(--accent-orange); }
 
         .notif-btn {
-            background: linear-gradient(180deg, #ffffff 0%, #e7f3f4 100%);
-            border: 1px solid var(--border-teal);
-            width: 38px;
-            height: 38px;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f8f9 100%);
+            border: 1.5px solid var(--border-color);
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             color: var(--text-main);
             display: flex;
@@ -154,31 +127,29 @@
             justify-content: center;
             cursor: pointer;
             position: relative;
-            box-shadow: 0 4px 0 #c2d8da, 0 6px 12px rgba(45, 92, 97, 0.12);
-            transition: 0.15s;
+            box-shadow: 0 3px 0 #bfd9de, 0 5px 10px rgba(0,0,0,0.06);
+            transition: 0.15s ease;
         }
         .notif-btn:active {
             transform: translateY(2px);
-            box-shadow: 0 1px 0 #c2d8da;
+            box-shadow: 0 1px 0 #bfd9de;
         }
 
         .fav-count-badge {
             position: absolute;
             top: -4px;
             right: -4px;
-            background: linear-gradient(135deg, #ff4b4b, #d92626);
+            background: linear-gradient(180deg, #ff477e 0%, #d90448 100%);
             color: white;
             font-size: 10px;
-            min-width: 18px;
-            height: 18px;
-            padding: 0 4px;
-            border-radius: 50px;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
-            border: 1.5px solid #fff;
-            box-shadow: 0 3px 6px rgba(217, 38, 38, 0.35);
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(217, 4, 72, 0.4);
         }
 
         .section-view {
@@ -186,14 +157,8 @@
             max-width: 1100px;
             margin: 15px auto 25px;
             padding: 0 15px;
-            animation: fadeScaleIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
         .section-view.active { display: block; }
-
-        @keyframes fadeScaleIn {
-            from { opacity: 0; transform: translateY(8px) scale(0.99); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
 
         /* 3D BANNER SLIDER */
         .banner-slider-container {
@@ -201,11 +166,11 @@
             border-radius: 22px;
             overflow: hidden;
             position: relative;
-            box-shadow: var(--shadow-3d-card);
-            margin-bottom: 18px;
-            border: 2px solid var(--border-light);
+            box-shadow: 0 8px 0 #bfd9de, 0 16px 30px rgba(47, 102, 112, 0.16);
+            margin-bottom: 22px;
+            border: 2px solid var(--border-color);
             background: var(--card-bg);
-            transform-style: preserve-3d;
+            transform: translateZ(0);
         }
 
         .banner-slides {
@@ -225,7 +190,7 @@
             display: block;
             object-fit: cover;
             aspect-ratio: 16 / 9;
-            background: #132a2e;
+            background: #000;
         }
 
         .slider-dots {
@@ -236,107 +201,90 @@
             display: flex;
             gap: 6px;
             z-index: 10;
-            background: rgba(24, 43, 46, 0.35);
-            backdrop-filter: blur(6px);
-            padding: 5px 10px;
-            border-radius: 20px;
         }
 
         .slider-dot {
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.65);
             cursor: pointer;
             transition: 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.25);
         }
 
         .slider-dot.active {
-            background: #ffffff;
+            background: var(--accent-orange);
             width: 22px;
             border-radius: 4px;
-            box-shadow: 0 0 8px rgba(255,255,255,0.8);
         }
 
         /* 3D NOTICE BOX */
         .notice-box {
-            background: linear-gradient(180deg, #ffffff 0%, #f2f9f9 100%);
-            border: 1.5px solid var(--border-light);
+            background: var(--card-tint);
+            border: 1.5px solid var(--border-color);
             padding: 12px 16px;
             border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 16px;
-            box-shadow: var(--shadow-3d-card);
+            margin-bottom: 18px;
+            box-shadow: 0 5px 0 #c7e0e5, 0 10px 18px rgba(24, 50, 56, 0.06);
         }
-        .notice-left { display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 600; color: var(--text-main); }
-        .notice-left i { color: var(--primary-teal); font-size: 16px; filter: drop-shadow(0 2px 4px rgba(93,149,155,0.35)); }
+        .notice-left { display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 600; }
+        .notice-left i { color: var(--accent-orange); font-size: 15px; }
         .status-pill {
-            background: linear-gradient(180deg, #e6f9ee 0%, #ccf2dc 100%);
+            background: rgba(34, 197, 94, 0.14);
             color: #15803d;
-            border: 1px solid #9be3b9;
+            border: 1px solid rgba(34, 197, 94, 0.35);
             padding: 4px 11px;
             border-radius: 20px;
             font-size: 11px;
             font-weight: 700;
             white-space: nowrap;
-            box-shadow: 0 3px 6px rgba(21, 128, 61, 0.12), inset 0 1px 0 #fff;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+            box-shadow: 0 2px 0 rgba(21, 128, 61, 0.2);
         }
 
-        /* 3D RECESSED SEARCH BOX (Matches Screenshot) */
+        /* 3D SEARCH BOX */
         .search-box {
-            background: linear-gradient(180deg, #f3f9f9 0%, #ffffff 100%);
-            border: 1.5px solid #c5dcde;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
             border-radius: 50px;
-            padding: 11px 18px;
+            padding: 10px 18px;
             display: flex;
             align-items: center;
             gap: 12px;
             margin-bottom: 16px;
-            box-shadow: 
-                inset 0 2px 5px rgba(45, 92, 97, 0.08),
-                0 6px 15px rgba(45, 92, 97, 0.07);
-            transition: 0.25s;
-        }
-        .search-box:focus-within {
-            border-color: var(--primary-teal);
-            box-shadow: 
-                inset 0 1px 3px rgba(45, 92, 97, 0.05),
-                0 8px 20px rgba(93, 149, 155, 0.18),
-                0 0 0 3px rgba(93, 149, 155, 0.15);
+            box-shadow: inset 0 2px 5px rgba(24, 50, 56, 0.05), 0 5px 0 #c7e0e5, 0 10px 18px rgba(24, 50, 56, 0.05);
         }
         .search-box input {
             background: none;
             border: none;
             outline: none;
             color: var(--text-main);
-            font-size: 13.5px;
-            font-weight: 500;
+            font-size: 14px;
             width: 100%;
         }
-        .search-box input::placeholder { color: #7a9498; }
-        .search-box i { color: var(--primary-teal); font-size: 16px; }
+        .search-box input::placeholder { color: var(--text-muted); }
+        .search-box i { color: var(--primary-glow); font-size: 16px; }
 
-        /* 3D CATEGORY PILLS (Matches Screenshot Horizontal Pills) */
         .filter-tabs, .mail-category-bar, .proxy-category-bar {
             display: flex;
-            gap: 10px;
+            gap: 9px;
             overflow-x: auto;
-            padding: 4px 2px 12px;
-            margin-bottom: 12px;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
             scrollbar-width: none;
         }
-        .filter-tabs::-webkit-scrollbar, .mail-category-bar::-webkit-scrollbar, .proxy-category-bar::-webkit-scrollbar { display: none; }
+        .filter-tabs::-webkit-scrollbar,
+        .mail-category-bar::-webkit-scrollbar,
+        .proxy-category-bar::-webkit-scrollbar { display: none; }
 
         .filter-tab, .mail-cat-btn, .proxy-cat-btn {
-            background: linear-gradient(180deg, #ffffff 0%, #eef6f7 100%);
-            border: 1.5px solid #ffffff;
+            background: linear-gradient(180deg, #ffffff 0%, #eef7f8 100%);
+            border: 1.5px solid var(--border-color);
             color: var(--text-main);
-            padding: 9px 16px;
+            padding: 8px 16px;
             border-radius: 50px;
             font-size: 12.5px;
             font-weight: 600;
@@ -344,267 +292,231 @@
             white-space: nowrap;
             display: flex;
             align-items: center;
-            gap: 8px;
-            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 
-                0 4px 0 #c6dbdd,
-                0 8px 15px rgba(45, 92, 97, 0.1);
-        }
-        .filter-tab i, .mail-cat-btn i, .proxy-cat-btn i {
-            color: var(--primary-teal);
-            font-size: 14px;
-            background: rgba(93, 149, 155, 0.12);
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .filter-tab:hover, .mail-cat-btn:hover, .proxy-cat-btn:hover {
-            transform: translateY(-2px);
+            gap: 6px;
+            box-shadow: 0 4px 0 #c6dfe4, 0 6px 12px rgba(24, 50, 56, 0.06);
+            transition: 0.16s ease;
         }
         .filter-tab:active, .mail-cat-btn:active, .proxy-cat-btn:active {
-            transform: translateY(2px);
-            box-shadow: 0 1px 0 #c6dbdd;
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #c6dfe4;
         }
         .filter-tab.active, .mail-cat-btn.active, .proxy-cat-btn.active {
-            background: var(--btn-3d-gradient);
-            border-color: #84bcc2;
-            color: #ffffff;
-            box-shadow: 
-                0 4px 0 #39666b,
-                0 8px 18px rgba(67, 118, 124, 0.35),
-                inset 0 1px 1px rgba(255,255,255,0.4);
-        }
-        .filter-tab.active i, .mail-cat-btn.active i, .proxy-cat-btn.active i {
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.22);
+            background: var(--btn-gradient);
+            border-color: transparent;
+            color: white;
+            box-shadow: var(--btn-3d-shadow);
         }
 
-        /* 3D PRODUCT GRID & CARDS (Matches Reference Image Layout) */
+        .section-heading-3d {
+            margin-bottom: 14px;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--secondary-glow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 0 1px 0 #ffffff;
+        }
+
+        /* 3D PRODUCT GRID & CARDS */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-        }
-        @media (min-width: 768px) {
-            .product-grid {
-                grid-template-columns: repeat(4, 1fr);
-                gap: 18px;
-            }
+            gap: 15px;
         }
 
         .card {
-            background: linear-gradient(180deg, #ffffff 0%, #f8fcfc 100%);
-            border: 2px solid #ffffff;
-            border-radius: 22px;
+            background: var(--card-tint);
+            border: 1.5px solid var(--border-color);
+            border-radius: 20px;
             overflow: hidden;
             position: relative;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-            box-shadow: var(--shadow-3d-card);
-            cursor: pointer;
+            box-shadow: var(--card-3d-shadow);
             transform-style: preserve-3d;
-        }
-        .card:hover {
-            transform: translateY(-5px) rotateX(2deg);
-            box-shadow: var(--shadow-3d-hover);
-            border-color: #bfe0e3;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+            cursor: pointer;
         }
 
-        /* 3D Stock Pill Top Right (Matches "103k PCS", "8.4k PCS" black pill in image) */
-        .stock-badge-3d {
+        .card:hover {
+            transform: translateY(-6px) rotateX(2deg) rotateY(-1.5deg);
+            border-color: var(--primary-glow);
+            box-shadow: 0 13px 0 #b8d6dc, 0 22px 34px rgba(47, 102, 112, 0.18);
+        }
+
+        .card:active {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 #c6dfe4, 0 6px 12px rgba(24, 50, 56, 0.08);
+        }
+
+        .card-top-bar {
             position: absolute;
-            top: 10px;
-            right: 10px;
-            background: linear-gradient(180deg, #333a3d 0%, #1a2022 100%);
-            color: #ffffff;
-            padding: 4px 10px;
-            border-radius: 50px;
+            top: 9px;
+            left: 9px;
+            right: 9px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            z-index: 5;
+        }
+
+        .badges-left { display: flex; flex-direction: column; gap: 4px; }
+
+        .stock-badge {
+            background: linear-gradient(180deg, #ffffff 0%, #e4f1f3 100%);
+            color: var(--secondary-glow);
+            padding: 3px 9px;
+            border-radius: 15px;
             font-size: 10px;
             font-weight: 700;
-            letter-spacing: 0.2px;
-            z-index: 6;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255,255,255,0.25);
+            border: 1px solid #b8d8de;
+            box-shadow: 0 2px 0 #b8d8de, 0 3px 6px rgba(0,0,0,0.06);
         }
 
-        /* 3D Heart Favorite Button Bottom-Right of Image Area (Matches image) */
-        .fav-btn-3d {
-            position: absolute;
-            bottom: 8px;
-            right: 10px;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: linear-gradient(180deg, #ffffff 0%, #eef5f6 100%);
-            border: 1.5px solid #d5e6e8;
-            color: #6b8488;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            transition: 0.2s;
-            z-index: 6;
-            box-shadow: 0 3px 0 #c5d9db, 0 5px 10px rgba(0,0,0,0.12);
-        }
-        .fav-btn-3d:hover { transform: scale(1.1); }
-        .fav-btn-3d:active { transform: translateY(2px); box-shadow: 0 1px 0 #c5d9db; }
-        .fav-btn-3d.active {
-            color: #ef4444;
-            border-color: #fecaca;
-            background: linear-gradient(180deg, #fff5f5 0%, #ffe4e6 100%);
-        }
-
-        /* 3D Product Image Showcase Area */
-        .card-img-wrapper {
-            height: 118px;
-            margin: 6px 6px 0;
-            border-radius: 17px;
-            background: var(--card-top-mint);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            position: relative;
-            box-shadow: inset 0 -3px 8px rgba(45, 92, 97, 0.08), inset 0 2px 4px rgba(255, 255, 255, 0.8);
-        }
-        .card:nth-child(even) .card-img-wrapper {
-            background: var(--card-top-warm);
-        }
-        .card-img-wrapper img {
-            max-width: 68px;
-            max-height: 68px;
-            object-fit: contain;
-            filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.18));
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            transform: translateZ(15px);
-        }
-        .card:hover .card-img-wrapper img {
-            transform: scale(1.1) translateY(-3px);
-        }
-
-        .card-body {
-            padding: 11px 12px 13px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-        .product-title {
-            font-size: 13px;
+        .sold-badge {
+            background: linear-gradient(180deg, #fff8f2 0%, #ffedd5 100%);
+            color: #c2410c;
+            padding: 3px 9px;
+            border-radius: 15px;
+            font-size: 10px;
             font-weight: 700;
-            margin-bottom: 4px;
-            color: var(--text-main);
-            line-height: 1.3;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            min-height: 34px;
-        }
-
-        .price-row-3d {
-            display: flex;
-            align-items: baseline;
-            gap: 4px;
-            margin-bottom: 6px;
-        }
-        .price {
-            font-size: 16px;
-            font-weight: 800;
-            color: #16282b;
-            letter-spacing: -0.3px;
-        }
-
-        /* Status & Sold Row (Matches "• In stock   🔥 6.4k sold" in image) */
-        .meta-status-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 11px;
-            font-weight: 600;
-            margin-bottom: 11px;
-        }
-        .in-stock-tag {
-            color: var(--accent-green);
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .in-stock-tag::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--accent-green);
-            box-shadow: 0 0 6px rgba(34, 160, 85, 0.6);
-        }
-        .sold-tag {
-            color: #71878b;
+            border: 1px solid rgba(255, 106, 0, 0.35);
+            box-shadow: 0 2px 0 rgba(234, 88, 12, 0.2);
             display: flex;
             align-items: center;
             gap: 3px;
         }
-        .sold-tag i { color: var(--accent-orange); }
 
-        /* PROFESSIONAL 3D BUY NOW BUTTON */
-        .buy-btn-3d {
-            background: var(--btn-3d-gradient);
-            color: #ffffff;
-            border: 1px solid #84bcc2;
-            padding: 9px 14px;
-            border-radius: 50px;
-            font-size: 12.5px;
-            font-weight: 700;
+        .fav-btn {
+            width: 31px;
+            height: 31px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #ffffff 0%, #eaf4f6 100%);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-muted);
             cursor: pointer;
-            box-shadow: var(--shadow-3d-btn);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
-            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
-            width: 100%;
-            text-decoration: none;
-            position: relative;
-            overflow: hidden;
-            letter-spacing: 0.2px;
+            font-size: 12.5px;
+            box-shadow: 0 3px 0 #c2dde2, 0 4px 8px rgba(0,0,0,0.08);
+            transition: 0.15s ease;
+            z-index: 6;
         }
-        .buy-btn-3d::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
-            transition: 0.5s;
-        }
-        .buy-btn-3d:hover {
-            filter: brightness(1.06);
-            transform: translateY(-1px);
-        }
-        .buy-btn-3d:hover::after {
-            left: 120%;
-        }
-        .buy-btn-3d:active {
-            transform: translateY(4px);
-            box-shadow: 
-                0 1px 0 #39666b,
-                0 3px 6px rgba(57, 102, 107, 0.3);
+        .fav-btn:hover { transform: scale(1.08); color: #ff2a6d; }
+        .fav-btn.active {
+            background: linear-gradient(180deg, #ff477e 0%, #d90448 100%);
+            color: #fff;
+            border-color: #be123c;
+            box-shadow: 0 3px 0 #9f1239, 0 5px 12px rgba(225, 29, 72, 0.35);
         }
 
-        /* 3D DEPOSIT CONTAINER */
+        .card-img-wrapper {
+            height: 132px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #e7f4f6 0%, #d5eaee 100%);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .card-img-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 10px rgba(24, 50, 56, 0.16));
+            transition: transform 0.25s ease;
+        }
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.08) translateY(-3px);
+        }
+
+        .card-body { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .product-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            flex-grow: 1;
+            line-height: 1.38;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+        }
+        .price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .price-tag-prefix {
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+        .price {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--secondary-glow);
+        }
+
+        .buy-btn {
+            background: var(--btn-gradient);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--btn-3d-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+            width: 100%;
+            text-decoration: none;
+        }
+        .buy-btn:hover { filter: brightness(1.06); }
+        .buy-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #264c54, 0 3px 6px rgba(47, 102, 112, 0.2);
+        }
+
+        /* DEPOSIT & CONTAINERS IN 3D */
+        .deposit-container, .policy-container, .login-container, .dashboard-container, .detail-hero-card, .detail-box, .detail-checkout-bar {
+            background: var(--card-tint);
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 8px 0 #c6dfe4, 0 16px 32px rgba(24, 50, 56, 0.08);
+        }
+
         .deposit-container {
             max-width: 520px;
             margin: 15px auto;
-            background: linear-gradient(180deg, #ffffff 0%, #f4fafa 100%);
-            border: 2px solid #ffffff;
             border-radius: 26px;
-            padding: 26px 20px;
-            box-shadow: var(--shadow-3d-card);
+            padding: 28px 22px;
         }
 
         .deposit-top-title {
@@ -612,114 +524,84 @@
             align-items: center;
             gap: 10px;
             font-size: 20px;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-main);
             margin-bottom: 6px;
         }
-        .deposit-top-title i { color: var(--primary-teal); }
+        .deposit-top-title i { color: var(--primary-glow); }
 
-        .deposit-subtitle {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        .section-label-text {
-            font-size: 13.5px;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 12px;
-        }
+        .deposit-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
+        .section-label-text { font-size: 13.5px; font-weight: 600; color: var(--text-main); margin-bottom: 12px; }
 
         .gateway-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         .gateway-card {
-            background: linear-gradient(180deg, #ffffff 0%, #eef6f7 100%);
-            border: 1.5px solid #d4e5e7;
+            background: #f4fafb;
+            border: 2px solid var(--border-color);
             border-radius: 16px;
-            padding: 13px 14px;
+            padding: 13px 15px;
             display: flex;
             align-items: center;
-            gap: 11px;
+            gap: 12px;
             cursor: pointer;
-            box-shadow: 0 4px 0 #c6dbdd, 0 6px 12px rgba(45, 92, 97, 0.08);
-            transition: 0.15s;
+            box-shadow: 0 4px 0 #c7e0e5;
+            transition: 0.2s;
         }
-        .gateway-card:active {
-            transform: translateY(3px);
-            box-shadow: 0 1px 0 #c6dbdd;
-        }
+        .gateway-card:hover { border-color: var(--primary-glow); transform: translateY(-2px); }
         .gateway-card.active {
-            border-color: var(--primary-teal);
-            background: linear-gradient(180deg, #e3f2f3 0%, #d2eaec 100%);
-            box-shadow: 0 4px 0 var(--primary-teal-dark), 0 8px 16px rgba(93, 149, 155, 0.22);
+            border-color: var(--secondary-glow);
+            background: #e2f2f5;
+            box-shadow: 0 4px 0 #3d727c, 0 8px 16px rgba(47, 102, 112, 0.14);
         }
 
         .gateway-logo {
-            width: 34px;
-            height: 34px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             object-fit: contain;
             background: #fff;
             padding: 3px;
-            border: 1px solid var(--border-teal);
+            border: 1px solid var(--border-color);
             flex-shrink: 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
         }
 
-        .gateway-name {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .divider-line {
-            border: none;
-            border-top: 1.5px dashed #cde0e2;
-            margin: 20px 0;
-        }
+        .gateway-name { font-size: 13.5px; font-weight: 600; color: var(--text-main); }
+        .divider-line { border: none; border-top: 1px solid var(--border-color); margin: 20px 0; }
 
         .selected-account-box {
-            background: linear-gradient(180deg, #eef7f7 0%, #e2f0f1 100%);
-            border: 1.5px solid #c3dbdd;
-            border-radius: 18px;
-            padding: 15px 16px;
+            background: #f4fafb;
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 16px;
-            box-shadow: inset 0 2px 4px rgba(255,255,255,0.8), 0 4px 10px rgba(45,92,97,0.06);
+            margin-bottom: 18px;
+            box-shadow: 0 4px 0 #c7e0e5;
         }
-
-        .selected-acc-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        .selected-acc-left { display: flex; align-items: center; gap: 12px; }
 
         .copy-btn-box {
-            background: linear-gradient(180deg, #ffffff 0%, #e7f3f4 100%);
-            border: 1.5px solid #c3dbdd;
-            width: 42px;
-            height: 42px;
-            border-radius: 13px;
+            background: #fff;
+            border: 1.5px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            color: var(--primary-teal-dark);
-            box-shadow: 0 4px 0 #bcd3d5, 0 6px 10px rgba(0,0,0,0.08);
-            transition: 0.15s;
+            color: var(--text-main);
+            box-shadow: 0 3px 0 #c7e0e5;
+            transition: 0.2s;
         }
-        .copy-btn-box:active {
-            transform: translateY(3px);
-            box-shadow: 0 1px 0 #bcd3d5;
-        }
+        .copy-btn-box:hover { border-color: var(--primary-glow); color: var(--primary-glow); }
+        .copy-btn-box:active { transform: translateY(2px); box-shadow: 0 1px 0 #c7e0e5; }
 
         .instructions-toggle {
             display: flex;
@@ -729,67 +611,55 @@
             font-weight: 600;
             color: var(--text-main);
             cursor: pointer;
-            margin-bottom: 16px;
-            background: #f4fafa;
+            margin-bottom: 18px;
+            background: #f4fafb;
             padding: 12px 16px;
-            border-radius: 14px;
-            border: 1.5px solid #d4e5e7;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
             justify-content: space-between;
-            box-shadow: 0 3px 8px rgba(45, 92, 97, 0.05);
         }
         .instructions-toggle i { font-size: 12px; transition: 0.3s; }
-        .instructions-toggle.open i { transform: rotate(90deg); color: var(--primary-teal); }
+        .instructions-toggle.open i { transform: rotate(90deg); color: var(--primary-glow); }
 
         .instructions-content {
-            background: #f4fafa;
-            border: 1px solid #d4e5e7;
-            border-radius: 14px;
+            background: #f4fafb;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
             padding: 14px 16px;
             font-size: 12.5px;
             color: var(--text-muted);
-            margin-bottom: 16px;
+            margin-bottom: 18px;
             display: none;
-            line-height: 1.65;
+            line-height: 1.6;
         }
         .instructions-content.show { display: block; }
 
-        .deposit-form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-            margin-bottom: 15px;
-        }
-
-        .deposit-form-group label {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
+        .deposit-form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+        .deposit-form-group label { font-size: 13px; font-weight: 600; color: var(--text-main); }
+        .deposit-input-wrapper { position: relative; display: flex; align-items: center; }
         .deposit-input-wrapper input {
             width: 100%;
-            background: #f4fafa;
-            border: 1.5px solid #c5dcde;
+            background: #f4fafb;
+            border: 1.5px solid var(--border-color);
             padding: 13px 18px;
-            border-radius: 15px;
+            border-radius: 14px;
             font-size: 14px;
             color: var(--text-main);
             outline: none;
-            box-shadow: inset 0 2px 5px rgba(45, 92, 97, 0.07);
             transition: 0.2s;
         }
         .deposit-input-wrapper input:focus {
-            border-color: var(--primary-teal);
-            background: #ffffff;
-            box-shadow: 0 0 0 4px rgba(93, 149, 155, 0.16);
+            border-color: var(--primary-glow);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(76, 130, 140, 0.14);
         }
 
         .submit-request-btn {
-            background: var(--btn-3d-gradient);
+            background: var(--btn-gradient);
             color: white;
-            border: 1px solid #84bcc2;
+            border: none;
             padding: 15px;
-            border-radius: 50px;
+            border-radius: 16px;
             font-size: 15px;
             font-weight: 700;
             cursor: pointer;
@@ -798,585 +668,379 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            box-shadow: var(--shadow-3d-btn);
-            transition: 0.15s;
+            box-shadow: var(--btn-3d-shadow);
+            transition: 0.2s;
             margin-top: 12px;
         }
-        .submit-request-btn:active {
-            transform: translateY(4px);
-            box-shadow: 0 1px 0 #39666b;
-        }
+        .submit-request-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #264c54; }
 
-        /* 3D PRODUCT DETAIL VIEW */
-        #productDetailSection {
-            max-width: 520px;
-            margin: 10px auto 30px;
-            padding: 0 15px;
-        }
-
-        .back-btn {
-            background: linear-gradient(180deg, #ffffff 0%, #eef6f7 100%);
-            border: 1.5px solid #ffffff;
-            color: var(--text-main);
-            padding: 8px 18px;
-            border-radius: 50px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 0 #c6dbdd, 0 6px 12px rgba(45, 92, 97, 0.1);
-            transition: 0.15s;
-        }
-        .back-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #c6dbdd; }
-
-        .detail-hero-card {
-            background: linear-gradient(145deg, #dff0f0 0%, #ffffff 100%);
-            border: 2px solid #ffffff;
-            border-radius: 26px;
-            padding: 26px 20px;
-            text-align: center;
-            position: relative;
-            margin-bottom: 15px;
-            box-shadow: var(--shadow-3d-card);
-        }
-
-        .detail-hero-img {
-            width: 105px;
-            height: 105px;
-            object-fit: contain;
-            margin-bottom: 14px;
-            filter: drop-shadow(0 12px 16px rgba(45, 92, 97, 0.25));
-            animation: float3D 3.5s ease-in-out infinite;
-        }
-
-        @keyframes float3D {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-7px); }
-        }
-
-        .detail-stock-pill {
-            display: inline-flex;
-            align-items: center;
-            background: #ffffff;
-            border: 1px solid var(--border-teal);
-            padding: 6px 16px;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-main);
-            box-shadow: 0 4px 10px rgba(45, 92, 97, 0.08);
-        }
-
-        .detail-box {
-            background: linear-gradient(180deg, #ffffff 0%, #f5fbfb 100%);
-            border: 2px solid #ffffff;
-            border-radius: 22px;
-            padding: 20px;
-            margin-bottom: 15px;
-            box-shadow: var(--shadow-3d-card);
-        }
-
-        .detail-title { font-size: 20px; font-weight: 800; margin-bottom: 4px; color: var(--text-main); }
-        .detail-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
-        .detail-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); margin-bottom: 4px; font-weight: 700; }
-        .detail-price { font-size: 28px; font-weight: 800; color: var(--primary-teal-dark); margin-bottom: 14px; }
-
-        .detail-badges { display: flex; gap: 8px; flex-wrap: wrap; }
-        .d-badge {
-            background: #ffffff;
-            border: 1.5px solid var(--border-teal);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 11.5px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            box-shadow: 0 3px 6px rgba(45, 92, 97, 0.06);
-        }
-        .d-badge.green { color: #15803d; border-color: #a7f3d0; background: #ecfdf5; }
-        .d-badge.orange { color: #c2410c; border-color: #fed7aa; background: #fff7ed; }
-
-        .detail-sec-header {
-            font-size: 13px;
-            font-weight: 800;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-left: 4px solid var(--primary-teal);
-            padding-left: 10px;
-            color: var(--text-main);
-        }
-
-        .options-grid, .plan-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-        .option-card, .plan-item {
-            background: linear-gradient(180deg, #ffffff 0%, #eef6f7 100%);
-            border: 1.5px solid #d4e5e7;
-            border-radius: 16px;
-            padding: 14px;
-            cursor: pointer;
-            position: relative;
-            transition: 0.15s;
-            box-shadow: 0 4px 0 #c6dbdd;
-        }
-        .option-card.active, .plan-item.active {
-            border-color: var(--primary-teal);
-            background: linear-gradient(180deg, #e3f2f3 0%, #d2eaec 100%);
-            box-shadow: 0 4px 0 var(--primary-teal-dark);
-        }
-        .option-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 6px;
-        }
-        .option-card h4, .plan-item h4 { font-size: 14px; font-weight: 700; }
-        .option-card p { font-size: 11px; color: var(--text-muted); }
-        .plan-item span { font-size: 14px; font-weight: 800; color: var(--primary-teal-dark); }
-        .opt-badge {
-            background: #dcfce7;
-            color: #15803d;
-            font-size: 9.5px;
-            padding: 2px 7px;
-            border-radius: 10px;
-            font-weight: 700;
-        }
-        .opt-check {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            border: 1.5px solid #b5cfd2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 9px;
-            color: transparent;
-        }
-        .option-card.active .opt-check {
-            background: var(--primary-teal);
-            border-color: var(--primary-teal);
-            color: white;
-        }
-        .plan-check {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            color: var(--primary-teal-dark);
-            display: none;
-        }
-        .plan-item.active .plan-check { display: block; }
-
-        .counter-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #eef6f7;
-            border: 1.5px solid #c5dcde;
-            border-radius: 16px;
-            padding: 8px 16px;
-            margin-bottom: 14px;
-            box-shadow: inset 0 2px 5px rgba(45,92,97,0.08);
-        }
-        .counter-btn {
-            background: #ffffff;
-            border: 1px solid #c5dcde;
-            color: var(--text-main);
-            font-size: 16px;
-            cursor: pointer;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 3px 0 #c5dcde;
-            transition: 0.15s;
-        }
-        .counter-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #c5dcde; }
-        .counter-val { font-size: 20px; font-weight: 800; color: var(--text-main); }
-
-        .preset-grid {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 6px;
-        }
-        .preset-btn {
-            background: #ffffff;
-            border: 1.5px solid #d4e5e7;
-            color: var(--text-main);
-            padding: 8px 0;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: center;
-            box-shadow: 0 3px 0 #c6dbdd;
-            transition: 0.15s;
-        }
-        .preset-btn.active {
-            background: var(--primary-teal);
-            border-color: var(--primary-teal);
-            color: #fff;
-            box-shadow: 0 3px 0 var(--primary-teal-dark);
-        }
-
-        /* PROFESSIONAL 3D CHECKOUT ACTION BAR */
-        .detail-checkout-bar {
-            background: linear-gradient(180deg, #ffffff 0%, #eef7f7 100%);
-            border: 2px solid var(--primary-teal);
-            border-radius: 24px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            box-shadow: 0 12px 28px rgba(67, 118, 124, 0.2);
-        }
-        .checkout-price-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px dashed #c5dcde;
-            padding-bottom: 10px;
-        }
-        .checkout-actions-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-        .wallet-pay-btn-3d {
-            background: linear-gradient(180deg, #1e3538 0%, #0f1f22 100%);
-            color: #ffffff;
-            border: 1px solid #3c5c61;
-            padding: 12px 14px;
-            border-radius: 50px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            box-shadow: 0 5px 0 #071012, 0 8px 15px rgba(15, 31, 34, 0.28);
-            transition: 0.15s;
-        }
-        .wallet-pay-btn-3d:active {
-            transform: translateY(4px);
-            box-shadow: 0 1px 0 #071012;
-        }
-
-        /* PROFILE / DASHBOARD & POLICY 3D STYLING */
-        .dashboard-container, .login-container, .policy-container {
-            max-width: 550px;
-            margin: 12px auto;
-            background: linear-gradient(180deg, #ffffff 0%, #f4fafa 100%);
-            border: 2px solid #ffffff;
-            border-radius: 26px;
-            padding: 24px 20px;
-            box-shadow: var(--shadow-3d-card);
-        }
-
-        .dashboard-top-tabs {
-            display: flex;
-            background: #e7f3f4;
-            border: 1.5px solid #cde0e2;
-            border-radius: 18px;
-            padding: 6px;
-            gap: 5px;
-            margin-bottom: 20px;
-            overflow-x: auto;
-        }
-
-        .dash-tab {
-            flex: 1;
-            min-width: 80px;
-            background: transparent;
-            border: none;
-            padding: 10px 8px;
-            border-radius: 13px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .dash-tab.active {
-            background: var(--btn-3d-gradient);
-            color: white;
-            box-shadow: 0 4px 0 #39666b, 0 6px 12px rgba(57, 102, 107, 0.25);
-        }
-
-        .dash-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-            padding-bottom: 10px;
-            border-bottom: 1.5px solid #e1eff0;
-        }
-
-        .edit-profile-btn {
-            background: #ffffff;
-            border: 1.5px solid #cde0e2;
-            color: var(--text-main);
-            padding: 6px 16px;
-            border-radius: 30px;
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 3px 0 #cde0e2;
-        }
-
-        .dash-info-list { display: flex; flex-direction: column; gap: 11px; margin-bottom: 18px; }
-        .dash-info-card {
-            background: #ffffff;
-            border: 1.5px solid #d8e8ea;
-            border-radius: 16px;
-            padding: 12px 15px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            box-shadow: 0 4px 10px rgba(45, 92, 97, 0.05);
-        }
-
-        .dash-icon-box {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background: linear-gradient(145deg, #e1f1f2, #cce4e6);
-            color: var(--primary-teal-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            flex-shrink: 0;
-            box-shadow: inset 0 1px 1px #fff, 0 3px 6px rgba(45,92,97,0.1);
-        }
-
-        .dash-info-content { flex-grow: 1; display: flex; flex-direction: column; gap: 2px; }
-        .dash-info-label { font-size: 11px; color: var(--text-muted); font-weight: 600; }
-        .dash-info-val { font-size: 13.5px; font-weight: 700; color: var(--text-main); }
-        .dash-info-val.muted { color: var(--text-muted); font-weight: 500; }
-        .verified-pill { color: #15803d; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
-
-        .dash-menu-links { display: flex; flex-direction: column; gap: 9px; border-top: 1.5px solid #e1eff0; padding-top: 15px; }
-        .dash-menu-item {
-            background: linear-gradient(180deg, #ffffff 0%, #eef6f7 100%);
-            border: 1.5px solid #d4e5e7;
-            padding: 13px 16px;
+        /* REFUND POLICY */
+        .policy-container { max-width: 680px; margin: 20px auto; border-radius: 28px; padding: 32px 26px; }
+        .policy-header { text-align: center; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1.5px solid var(--border-color); }
+        .policy-header h2 { font-size: 22px; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+        .policy-header h4 { font-size: 14px; font-weight: 600; color: var(--secondary-glow); letter-spacing: 0.5px; }
+        .policy-section { margin-bottom: 22px; }
+        .policy-section h3 { font-size: 15px; font-weight: 700; color: var(--text-main); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .policy-section h3 i { color: var(--primary-glow); font-size: 14px; }
+        .policy-section p { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; margin-bottom: 8px; }
+        .policy-alert-box {
+            background: rgba(255, 106, 0, 0.08);
+            border: 1.5px solid rgba(255, 106, 0, 0.25);
             border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 13.5px;
-            font-weight: 700;
+            padding: 14px 18px;
+            margin: 12px 0;
+            font-size: 13px;
             color: var(--text-main);
+            font-weight: 500;
+        }
+        .policy-support-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+        .support-card {
+            background: #f4fafb;
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px 12px;
+            text-align: center;
             cursor: pointer;
             text-decoration: none;
-            box-shadow: 0 3px 0 #c6dbdd;
+            box-shadow: 0 4px 0 #c7e0e5;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
         }
-        .dash-menu-item-left { display: flex; align-items: center; gap: 12px; }
-        .dash-menu-item-left i { color: var(--primary-teal); font-size: 16px; width: 20px; }
-        .dash-menu-item.logout, .dash-menu-item.logout i { color: #dc2626; }
-
-        /* LOGIN FORM */
-        .login-header { text-align: center; margin-bottom: 22px; }
-        .login-header h2 { font-size: 22px; font-weight: 800; margin-bottom: 5px; }
-        .login-header p { font-size: 13px; color: var(--text-muted); }
-        .google-login-btn {
-            width: 100%; background: #ffffff; border: 1.5px solid #cde0e2; padding: 12px; border-radius: 50px;
-            font-size: 14px; font-weight: 700; color: var(--text-main); display: flex; align-items: center;
-            justify-content: center; gap: 10px; cursor: pointer; box-shadow: 0 4px 0 #cde0e2; margin-bottom: 18px;
-        }
-        .google-login-btn img { width: 20px; height: 20px; }
-        .login-divider { display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 12px; margin-bottom: 18px; }
-        .login-divider::before, .login-divider::after { content: ''; flex: 1; border-bottom: 1px solid #cde0e2; }
-        .login-divider::before { margin-right: 10px; }
-        .login-divider::after { margin-left: 10px; }
-        .login-form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-        .login-form-group label { font-size: 13px; font-weight: 700; }
-        .login-input-wrapper input {
-            width: 100%; background: #f4fafa; border: 1.5px solid #c5dcde; padding: 13px 18px;
-            border-radius: 15px; font-size: 14px; outline: none;
-        }
-        .login-options-row { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 18px; }
-        .forgot-pass { color: var(--primary-teal-dark); font-weight: 700; text-decoration: none; }
-        .login-submit-btn {
-            background: var(--btn-3d-gradient); color: white; border: none; padding: 14px; border-radius: 50px;
-            font-size: 15px; font-weight: 700; cursor: pointer; width: 100%; box-shadow: var(--shadow-3d-btn);
-        }
-
-        /* POLICY */
-        .policy-header { text-align: center; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1.5px solid #d8e8ea; }
-        .policy-header h2 { font-size: 21px; font-weight: 800; }
-        .policy-header h4 { font-size: 13.5px; font-weight: 700; color: var(--primary-teal-dark); }
-        .policy-section { margin-bottom: 18px; }
-        .policy-section h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-        .policy-section h3 i { color: var(--primary-teal); }
-        .policy-section p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 6px; }
-        .policy-alert-box {
-            background: #e6f4f4; border: 1.5px solid #b8d8db; border-radius: 14px; padding: 12px 16px;
-            margin: 10px 0; font-size: 13px; font-weight: 600;
-        }
-        .policy-support-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
-        .support-card {
-            background: #ffffff; border: 1.5px solid #cde0e2; border-radius: 16px; padding: 14px 10px;
-            text-align: center; text-decoration: none; display: flex; flex-direction: column; align-items: center;
-            gap: 7px; box-shadow: 0 4px 0 #cde0e2;
-        }
-        .support-card i { font-size: 22px; }
+        .support-card:hover { border-color: var(--primary-glow); transform: translateY(-3px); background: #fff; }
+        .support-card i { font-size: 24px; }
         .support-card.whatsapp i { color: #25D366; }
         .support-card.telegram i { color: #0088cc; }
         .support-card.email i { color: #ea4335; }
-        .support-card span { font-size: 12px; font-weight: 700; color: var(--text-main); }
+        .support-card span { font-size: 12.5px; font-weight: 600; color: var(--text-main); }
 
-        /* 3D FOOTER */
+        /* FOOTER */
         .site-footer {
-            background: linear-gradient(180deg, #1b3236 0%, #102023 100%);
-            color: #a9c2c6;
-            padding: 45px 5% 30px;
-            border-top: 3px solid var(--primary-teal);
-            margin-top: 50px;
+            background: #142b30;
+            color: #9ec0c7;
+            padding: 50px 5% 30px;
+            border-top: 3px solid #2b545d;
+            margin-top: 60px;
         }
         .footer-content-grid {
-            max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 35px; margin-bottom: 35px;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
         }
-        @media (max-width: 768px) { .footer-content-grid { grid-template-columns: 1fr; gap: 25px; } }
-        .footer-col h3 { font-size: 16px; font-weight: 700; color: #ffffff; margin-bottom: 14px; }
-        .footer-col p { font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
-        .footer-contact-info { display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px; }
-        .footer-contact-item { display: flex; align-items: center; gap: 10px; font-size: 13px; }
-        .footer-contact-item i { color: var(--primary-teal-light); width: 16px; }
+        @media (max-width: 768px) {
+            .footer-content-grid { grid-template-columns: 1fr; gap: 30px; }
+        }
+        .footer-col h3 { font-size: 16px; font-weight: 700; color: #ffffff; margin-bottom: 16px; letter-spacing: 0.5px; }
+        .footer-col p { font-size: 13.5px; line-height: 1.6; margin-bottom: 18px; color: #cde3e7; }
+        .footer-contact-info { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+        .footer-contact-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #cde3e7; }
+        .footer-contact-item i { color: #ff8c38; width: 16px; }
         .footer-social-row { display: flex; gap: 10px; }
         .footer-social-btn {
-            width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; display: flex; align-items: center;
-            justify-content: center; font-size: 14px; text-decoration: none;
-        }
-        .footer-links-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-        .footer-links-list li a { color: #a9c2c6; text-decoration: none; font-size: 13px; }
-        .footer-bottom-bar {
-            max-width: 1100px; margin: 0 auto; border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
-        }
-        @media (min-width: 768px) { .footer-bottom-bar { flex-direction: row; justify-content: space-between; } }
-        .footer-payment-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-        .pay-badge-img { height: 24px; background: #fff; padding: 3px 6px; border-radius: 5px; object-fit: contain; }
-
-        /* 3D MODAL */
-        .modal-overlay {
-            position: fixed; inset: 0; background: rgba(16, 32, 35, 0.6); backdrop-filter: blur(8px);
-            display: flex; align-items: center; justify-content: center; z-index: 2000;
-            opacity: 0; pointer-events: none; transition: 0.25s ease;
-        }
-        .modal-overlay.active { opacity: 1; pointer-events: auto; }
-        .success-modal-card {
-            background: linear-gradient(180deg, #ffffff 0%, #f0f9f9 100%);
-            border: 2px solid #ffffff; width: 90%; max-width: 390px; border-radius: 26px;
-            padding: 28px 22px; text-align: center; transform: scale(0.88);
-            transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 25px 50px rgba(0,0,0,0.25);
-        }
-        .modal-overlay.active .success-modal-card { transform: scale(1); }
-        .success-icon-circle {
-            width: 68px; height: 68px; background: #dcfce7; border: 2px solid #86efac; color: #15803d;
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-size: 28px; margin: 0 auto 16px; box-shadow: 0 8px 20px rgba(21, 128, 61, 0.2);
-        }
-        .success-icon-circle.info { background: #e0f2f3; border-color: #99cbd0; color: var(--primary-teal-dark); }
-        .success-modal-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
-        .success-modal-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.55; margin-bottom: 22px; white-space: pre-line; }
-        .modal-ok-btn {
-            background: var(--btn-3d-gradient); color: white; border: none; padding: 12px 30px;
-            border-radius: 50px; font-size: 14.5px; font-weight: 700; cursor: pointer; width: 100%;
-            box-shadow: var(--shadow-3d-btn);
-        }
-
-        /* 3D BOTTOM NAVIGATION BAR (Matches Reference Image Floating Center Deposit) */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-top: 1.5px solid #d5e7e9;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            padding: 9px 0 11px;
-            z-index: 1000;
-            box-shadow: 0 -8px 25px rgba(45, 92, 97, 0.1);
-        }
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: #6b8589;
-            text-decoration: none;
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
-            background: none;
-            border: none;
-            transition: 0.2s;
-            padding: 4px 10px;
-            border-radius: 14px;
-        }
-        .nav-item i { font-size: 19px; margin-bottom: 4px; transition: 0.2s; }
-        .nav-item.active {
-            color: var(--primary-teal-dark);
-            font-weight: 700;
-        }
-        .nav-item.active i {
-            transform: translateY(-2px);
-            filter: drop-shadow(0 3px 5px rgba(93, 149, 155, 0.4));
-        }
-
-        /* 3D Elevated Center Deposit Button (Matches Image) */
-        .nav-item.deposit-center { position: relative; margin-top: -34px; }
-        .nav-item.deposit-center .deposit-icon-box {
-            width: 58px;
-            height: 58px;
-            background: var(--btn-3d-gradient);
-            border-radius: 19px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 14px;
+            text-decoration: none;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.35);
+            transition: 0.2s;
+        }
+        .footer-social-btn:hover { background: var(--primary-glow); transform: translateY(-2px); }
+        .footer-links-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .footer-links-list li a { color: #9ec0c7; text-decoration: none; font-size: 13.5px; transition: 0.2s; display: inline-block; }
+        .footer-links-list li a:hover { color: #ffffff; transform: translateX(4px); }
+        .footer-bottom-bar {
+            max-width: 1100px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .footer-bottom-bar { flex-direction: row; justify-content: space-between; text-align: left; }
+        }
+        .footer-copyright { font-size: 13px; color: #9ec0c7; }
+        .footer-payment-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+        .pay-badge-img { height: 24px; background: #fff; padding: 3px 6px; border-radius: 4px; object-fit: contain; }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(20, 43, 48, 0.55);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .success-modal-card {
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 24px;
+            padding: 30px 24px;
+            text-align: center;
+            transform: scale(0.9);
+            transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 0 #c6dfe4, 0 24px 45px rgba(0,0,0,0.2);
+        }
+        .modal-overlay.active .success-modal-card { transform: scale(1); }
+        .success-icon-circle {
+            width: 70px; height: 70px;
+            background: rgba(34, 197, 94, 0.14);
+            border: 2px solid rgba(34, 197, 94, 0.35);
+            color: #16a34a;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; margin: 0 auto 18px;
+        }
+        .success-icon-circle.info {
+            background: rgba(76, 130, 140, 0.14);
+            border: 2px solid rgba(76, 130, 140, 0.35);
+            color: var(--secondary-glow);
+        }
+        .success-modal-card h3 { font-size: 20px; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
+        .success-modal-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px; }
+        .modal-ok-btn {
+            background: var(--btn-gradient);
+            color: white; border: none; padding: 12px 30px; border-radius: 14px;
+            font-size: 14.5px; font-weight: 700; cursor: pointer; width: 100%;
+            box-shadow: var(--btn-3d-shadow);
+        }
+
+        /* LOGIN & DASHBOARD */
+        .login-container { max-width: 440px; margin: 30px auto; border-radius: 26px; padding: 32px 24px; }
+        .login-header { text-align: center; margin-bottom: 24px; }
+        .login-header h2 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+        .login-header p { font-size: 13px; color: var(--text-muted); }
+        .google-login-btn {
+            width: 100%; background: #f4fafb; border: 1.5px solid var(--border-color);
+            padding: 12px; border-radius: 14px; font-size: 14px; font-weight: 600;
+            color: var(--text-main); display: flex; align-items: center; justify-content: center;
+            gap: 10px; cursor: pointer; margin-bottom: 20px; box-shadow: 0 3px 0 #c7e0e5;
+        }
+        .google-login-btn img { width: 20px; height: 20px; }
+        .login-divider {
+            display: flex; align-items: center; text-align: center; color: var(--text-muted);
+            font-size: 12px; margin-bottom: 20px;
+        }
+        .login-divider::before, .login-divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border-color); }
+        .login-divider::before { margin-right: 10px; }
+        .login-divider::after { margin-left: 10px; }
+        .login-form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+        .login-form-group label { font-size: 13px; font-weight: 600; color: var(--text-main); }
+        .login-input-wrapper { position: relative; display: flex; align-items: center; }
+        .login-input-wrapper input {
+            width: 100%; background: #f4fafb; border: 1.5px solid var(--border-color);
+            padding: 13px 18px; border-radius: 14px; font-size: 14px; color: var(--text-main); outline: none;
+        }
+        .login-options-row { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin-bottom: 20px; }
+        .remember-me { display: flex; align-items: center; gap: 6px; color: var(--text-muted); cursor: pointer; }
+        .forgot-pass { color: var(--secondary-glow); text-decoration: none; font-weight: 600; }
+        .login-submit-btn {
+            background: var(--btn-gradient); color: white; border: none; padding: 15px;
+            border-radius: 16px; font-size: 15px; font-weight: 700; cursor: pointer; width: 100%;
+            box-shadow: var(--btn-3d-shadow);
+        }
+
+        .dashboard-container { max-width: 550px; margin: 10px auto; border-radius: 22px; padding: 20px; }
+        .dashboard-top-tabs {
+            display: flex; background: #eef7f8; border: 1.5px solid var(--border-color);
+            border-radius: 16px; padding: 6px; gap: 4px; margin-bottom: 22px; overflow-x: auto;
+        }
+        .dash-tab {
+            flex: 1; min-width: 85px; background: transparent; border: none; padding: 10px 8px;
+            border-radius: 12px; display: flex; flex-direction: column; align-items: center;
+            gap: 4px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer;
+        }
+        .dash-tab.active { background: var(--btn-gradient); color: white; box-shadow: 0 3px 0 #264c54; }
+        .dash-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
+        .dash-header-row h2 { font-size: 18px; font-weight: 700; color: var(--text-main); }
+        .edit-profile-btn {
+            background: #fff; border: 1.5px solid var(--border-color); color: var(--text-main);
+            padding: 6px 16px; border-radius: 30px; font-size: 12.5px; font-weight: 600;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 3px 0 #c7e0e5;
+        }
+        .dash-info-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+        .dash-info-card {
+            background: #fff; border: 1.5px solid var(--border-color); border-radius: 14px;
+            padding: 12px 16px; display: flex; align-items: center; gap: 14px; box-shadow: 0 3px 0 #d5eaee;
+        }
+        .dash-icon-box {
+            width: 38px; height: 38px; border-radius: 10px;
+            background: rgba(76, 130, 140, 0.12); border: 1px solid rgba(76, 130, 140, 0.25);
+            color: var(--secondary-glow); display: flex; align-items: center; justify-content: center;
+            font-size: 15px; flex-shrink: 0;
+        }
+        .dash-info-content { flex-grow: 1; display: flex; flex-direction: column; gap: 2px; }
+        .dash-info-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+        .dash-info-val { font-size: 13.5px; font-weight: 600; color: var(--text-main); }
+        .dash-info-val.muted { color: var(--text-muted); font-weight: 500; }
+        .verified-pill { display: inline-flex; align-items: center; gap: 4px; color: #16a34a; font-size: 12px; font-weight: 600; }
+        .dash-menu-links { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 15px; }
+        .dash-menu-item {
+            background: #f4fafb; border: 1px solid var(--border-color); padding: 13px 16px;
+            border-radius: 12px; display: flex; align-items: center; justify-content: space-between;
+            font-size: 13.5px; font-weight: 600; color: var(--text-main); cursor: pointer; text-decoration: none;
+            box-shadow: 0 3px 0 #d5eaee;
+        }
+        .dash-menu-item-left { display: flex; align-items: center; gap: 12px; }
+        .dash-menu-item-left i { color: var(--secondary-glow); font-size: 16px; width: 20px; }
+        .dash-menu-item.logout i, .dash-menu-item.logout { color: #ef4444; }
+
+        /* PRODUCT DETAIL VIEW */
+        #productDetailSection { max-width: 520px; margin: 10px auto 30px; padding: 0 15px; }
+        .back-btn {
+            background: #fff; border: 1.5px solid var(--border-color); color: var(--text-main);
+            padding: 8px 16px; border-radius: 50px; font-size: 13px; font-weight: 600;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 15px;
+            box-shadow: 0 3px 0 #c7e0e5;
+        }
+        .detail-hero-card { border-radius: 24px; padding: 25px 20px; text-align: center; position: relative; margin-bottom: 15px; }
+        .detail-hero-img { width: 110px; height: 110px; object-fit: contain; margin-bottom: 12px; filter: drop-shadow(0 10px 14px rgba(24,50,56,0.18)); }
+        .detail-stock-pill {
+            display: inline-flex; align-items: center; background: #eef7f8;
+            border: 1px solid var(--border-color); padding: 5px 15px; border-radius: 30px;
+            font-size: 12px; font-weight: 600; color: var(--text-main);
+        }
+        .detail-box { border-radius: 20px; padding: 20px; margin-bottom: 15px; }
+        .detail-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+        .detail-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+        .detail-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+        .detail-price { font-size: 26px; font-weight: 800; color: var(--secondary-glow); margin-bottom: 14px; }
+        .detail-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+        .d-badge {
+            background: #f4fafb; border: 1.5px solid var(--border-color); padding: 5px 12px;
+            border-radius: 20px; font-size: 11.5px; font-weight: 600; display: flex; align-items: center; gap: 5px;
+        }
+        .d-badge.green { color: #15803d; border-color: rgba(34,197,94,0.35); }
+        .d-badge.orange { color: #c2410c; border-color: rgba(255,106,0,0.35); }
+        .detail-sec-header {
+            font-size: 13px; font-weight: 700; margin-bottom: 14px; display: flex;
+            align-items: center; justify-content: space-between;
+            border-left: 4px solid var(--primary-glow); padding-left: 10px;
+        }
+        .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 5px; }
+        .option-card {
+            background: #f4fafb; border: 1.5px solid var(--border-color); border-radius: 14px;
+            padding: 14px; cursor: pointer; position: relative; transition: 0.2s;
+            display: flex; flex-direction: column; justify-content: space-between;
+            box-shadow: 0 3px 0 #c7e0e5;
+        }
+        .option-card.active { border-color: var(--secondary-glow); background: #e2f2f5; }
+        .option-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .option-card h4 { font-size: 14px; font-weight: 700; }
+        .option-card p { font-size: 11px; color: var(--text-muted); }
+        .opt-badge { background: rgba(34,197,94,0.14); color: #15803d; font-size: 9.5px; padding: 2px 6px; border-radius: 10px; font-weight: 600; }
+        .opt-check {
+            width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border-color);
+            display: flex; align-items: center; justify-content: center; font-size: 9px; color: transparent;
+        }
+        .option-card.active .opt-check { background: var(--secondary-glow); border-color: var(--secondary-glow); color: white; }
+        .counter-box {
+            display: flex; align-items: center; justify-content: space-between;
+            background: #f4fafb; border: 1.5px solid var(--border-color); border-radius: 14px;
+            padding: 10px 20px; margin-bottom: 14px;
+        }
+        .counter-btn {
+            background: #fff; border: 1px solid var(--border-color); color: var(--text-main);
+            font-size: 16px; cursor: pointer; width: 34px; height: 34px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 #c7e0e5;
+        }
+        .counter-val { font-size: 20px; font-weight: 700; }
+        .preset-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+        .preset-btn {
+            background: #f4fafb; border: 1px solid var(--border-color); color: var(--text-main);
+            padding: 9px 0; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+            cursor: pointer; text-align: center; box-shadow: 0 2px 0 #c7e0e5;
+        }
+        .preset-btn.active { background: var(--btn-gradient); border-color: var(--secondary-glow); color: #fff; }
+        .plan-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .plan-item {
+            background: #f4fafb; border: 1.5px solid var(--border-color); border-radius: 14px;
+            padding: 14px; cursor: pointer; position: relative; transition: 0.2s;
+            box-shadow: 0 3px 0 #c7e0e5;
+        }
+        .plan-item.active { border-color: var(--secondary-glow); background: #e2f2f5; }
+        .plan-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+        .plan-item span { font-size: 13px; font-weight: 700; color: var(--secondary-glow); }
+        .plan-check { position: absolute; top: 12px; right: 12px; color: var(--secondary-glow); display: none; }
+        .plan-item.active .plan-check { display: block; }
+        .detail-desc-list { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+        .detail-checkout-bar {
+            border-color: var(--secondary-glow); border-radius: 20px; padding: 16px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        /* 3D BOTTOM NAV */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 0;
+            z-index: 1000;
+            box-shadow: 0 -8px 25px rgba(24, 50, 56, 0.1);
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center;
+            color: var(--text-muted); text-decoration: none; font-size: 11.5px;
+            cursor: pointer; background: none; border: none; transition: 0.2s;
+            font-weight: 600;
+        }
+        .nav-item i { font-size: 19px; margin-bottom: 4px; transition: transform 0.2s; }
+        .nav-item.active { color: var(--secondary-glow); }
+        .nav-item.active i { transform: translateY(-2px); color: var(--accent-orange); }
+
+        .nav-item.deposit-center { position: relative; margin-top: -36px; }
+        .nav-item.deposit-center .deposit-icon-box {
+            width: 58px; height: 58px;
+            background: linear-gradient(180deg, #6ba4af 0%, #3d727c 100%);
+            border-radius: 19px;
+            display: flex; align-items: center; justify-content: center;
             color: white;
-            box-shadow: 
-                0 6px 0 #39666b,
-                0 12px 22px rgba(57, 102, 107, 0.42),
-                inset 0 2px 2px rgba(255, 255, 255, 0.5);
-            border: 3px solid #eaf5f5;
+            box-shadow: 0 5px 0 #244850, 0 10px 20px rgba(47, 102, 112, 0.35);
+            border: 3px solid #eef7f8;
             font-size: 22px;
-            transition: 0.15s;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .nav-item.deposit-center:active .deposit-icon-box {
-            transform: translateY(4px);
-            box-shadow: 0 2px 0 #39666b;
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #244850;
         }
-        .nav-item.deposit-center span { margin-top: 5px; font-weight: 700; color: var(--primary-teal-dark); }
+        .nav-item.deposit-center span { margin-top: 5px; font-weight: 700; color: var(--text-main); }
     </style>
 </head>
 <body>
 
     <header>
         <div class="user-greeting" id="headerUserGreeting">
-            <div class="avatar-3d-ring">
-                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="user-avatar">
-            </div>
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="user-avatar">
             <div>
                 <h4>Welcome back,</h4>
                 <h2 id="headerUserName">অন্তর কুমার</h2>
@@ -1388,7 +1052,7 @@
                 <i class="fa-solid fa-wallet"></i> <span id="headerWalletDisplay">৳ 2,104</span>
             </div>
             <button class="notif-btn" onclick="toggleBookmarksOnly()" title="Bookmarked Items">
-                <i class="fa-solid fa-heart" style="color: #ef4444;"></i>
+                <i class="fa-solid fa-heart" style="color: #ff2a6d;"></i>
                 <span class="fav-count-badge" id="favCount">0</span>
             </button>
         </div>
@@ -1419,16 +1083,17 @@
 
         <div class="search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="searchInput" placeholder="Search products..." onkeyup="filterProducts()">
+            <input type="text" id="searchInput" placeholder="Search products, mail, proxy, social subscriptions..." onkeyup="filterProducts()">
         </div>
 
         <div class="filter-tabs">
             <button class="filter-tab active" onclick="setCategory('all', this)"><i class="fa-solid fa-border-all"></i> All Products</button>
-            <button class="filter-tab" onclick="setCategory('email', this)"><i class="fa-solid fa-envelope"></i> Email</button>
+            <button class="filter-tab" onclick="setCategory('email', this)"><i class="fa-solid fa-envelope"></i> Email / Mail</button>
             <button class="filter-tab" onclick="setCategory('proxy', this)"><i class="fa-solid fa-globe"></i> Proxy Items</button>
-            <button class="filter-tab" onclick="setCategory('social', this)"><i class="fa-solid fa-shield-halved"></i> VPN & Social</button>
+            <button class="filter-tab" onclick="setCategory('social', this)"><i class="fa-solid fa-share-nodes"></i> Social Subscription</button>
         </div>
 
+        <h3 class="section-heading-3d"><i class="fa-solid fa-fire" style="color: var(--accent-orange);"></i> Top Selling Products</h3>
         <div class="product-grid" id="productGrid"></div>
     </div>
 
@@ -1458,7 +1123,7 @@
             <button class="mail-cat-btn" onclick="filterMailCategory('outlook_sg', this)"><i class="fa-solid fa-globe"></i> Outlook.sg</button>
         </div>
 
-        <h3 style="margin-bottom: 14px; font-size: 16px; font-weight: 800; color: var(--primary-teal-dark);"><i class="fa-solid fa-envelope-open-text"></i> Number & Mail Accounts</h3>
+        <h3 class="section-heading-3d"><i class="fa-solid fa-envelope-open-text"></i> Number & Mail Accounts</h3>
         <div class="product-grid" id="numMailGrid"></div>
     </div>
 
@@ -1479,8 +1144,8 @@
                 <div class="selected-acc-left">
                     <img id="selectedGatewayLogo" src="" alt="Logo" class="gateway-logo">
                     <div>
-                        <div style="font-size: 11px; font-weight: 600; color: var(--text-muted);" id="selectedGatewayLabel">Payment Number</div>
-                        <div style="font-size: 15px; font-weight: 800; color: var(--text-main);" id="selectedGatewayNumber">01700-000000</div>
+                        <div style="font-size: 11px; color: var(--text-muted);" id="selectedGatewayLabel">Payment Number</div>
+                        <div style="font-size: 14.5px; font-weight: 700; color: var(--text-main);" id="selectedGatewayNumber">01700-000000</div>
                     </div>
                 </div>
                 <div class="copy-btn-box" onclick="copyPaymentNumber()" title="Copy Number">
@@ -1489,7 +1154,7 @@
             </div>
 
             <div class="instructions-toggle" id="instructionToggle" onclick="toggleInstructions()">
-                <span><i class="fa-solid fa-circle-info" style="color: var(--primary-teal); margin-right: 6px;"></i> Payment instructions</span>
+                <span><i class="fa-solid fa-circle-info" style="color: var(--primary-glow); margin-right: 6px;"></i> Payment instructions</span>
                 <i class="fa-solid fa-chevron-right"></i>
             </div>
             <div class="instructions-content" id="instructionContent">
@@ -1528,8 +1193,1793 @@
         </div>
     </div>
 
-    <!-- 4. PROXY SECTION -->
+    <!-- 4. PROXY SECTION (Populated with all video Proxy Items) -->
     <div id="proxySection" class="section-view">
         <div class="proxy-category-bar">
             <button class="proxy-cat-btn active" onclick="filterProxyCategory('all', this)"><i class="fa-solid fa-border-all"></i> All Proxy</button>
-            <button class="proxy-cat-btn" onclick="filterProxyCategory('gp', this)"><i class="fa-solid fa
+            <button class="proxy-cat-btn" onclick="filterProxyCategory('residential', this)"><i class="fa-solid fa-network-wired"></i> Residential Proxy</button>
+            <button class="proxy-cat-btn" onclick="filterProxyCategory('ip', this)"><i class="fa-solid fa-globe"></i> Dedicated / Static IPs</button>
+        </div>
+
+        <h3 class="section-heading-3d"><i class="fa-solid fa-globe"></i> Proxy Items</h3>
+        <div class="product-grid" id="proxyGrid"></div>
+    </div>
+
+    <!-- 5. ACCOUNT / LOGIN SECTION -->
+    <div id="profileSection" class="section-view"></div>
+
+    <!-- 6. REFUND POLICY SECTION -->
+    <div id="refundPolicySection" class="section-view">
+        <div class="policy-container">
+            <div class="policy-header">
+                <h2>Terms & Conditions</h2>
+                <h4>RxB Premium Store - Return & Refund Policy</h4>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="fa-solid fa-circle-chevron-right"></i> 1. General Policy</h3>
+                <p>All products sold on our website are digital subscriptions, therefore returns and refunds are limited and subject to the conditions below.</p>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="fa-solid fa-circle-chevron-right"></i> 2. Non-Login Condition</h3>
+                <p>If the delivered account is not logged in within 24 hours, the customer may request a return.</p>
+                <div class="policy-alert-box">
+                    <i class="fa-solid fa-triangle-exclamation" style="color: var(--accent-orange); margin-right: 6px;"></i> <strong>Important Note:</strong> A 10% service fee will be deducted, and the remaining balance will be refunded.
+                </div>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="fa-solid fa-circle-chevron-right"></i> 3. Issue After Login</h3>
+                <p>If the customer logs into the account and faces any major issue, it must be reported within 24 hours delivery.</p>
+                <p>Our support team will review and attempt to resolve the issue.</p>
+                <p>If the issue cannot be resolved, a refund or replacement may be provided at our discretion.</p>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="fa-solid fa-circle-chevron-right"></i> 4. Time Limitation</h3>
+                <p><strong>Strict Deadline:</strong> No return or refund requests will be accepted after 24 hours from the time of delivery.</p>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="fa-solid fa-circle-chevron-right"></i> 5. Invalid Requests</h3>
+                <p>Submitting false, unnecessary, or misleading return requests may result in:</p>
+                <p>• Immediate order cancellation</p>
+                <p>• Possible denial of future service</p>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="fa-solid fa-circle-chevron-right"></i> 6. Customer Responsibility</h3>
+                <p>Refunds are not applicable in cases where the issue is caused by the customer, including but not limited to:</p>
+                <p>• Incorrect information provided (email, details, etc.)</p>
+                <p>• Misuse of the account</p>
+                <p>• Changing account credentials (email/password)</p>
+                <p>• Violation of platform rules</p>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="fa-solid fa-circle-chevron-right"></i> 7. Shared Account Disclaimer</h3>
+                <p>For shared plans, issues caused by other users are eligible for refund.</p>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="fa-solid fa-circle-chevron-right"></i> 8. Support</h3>
+                <p>For any issue, customers must contact us within the allowed timeframe.</p>
+                <p style="font-weight: 600; color: var(--text-main); margin-top: 10px;">Reach out to us anytime via our official support channels below:</p>
+
+                <div class="policy-support-grid">
+                    <a href="https://wa.me/8801740249310" target="_blank" class="support-card whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>WhatsApp Us</span>
+                    </a>
+                    <a href="https://t.me/FastMaileSupport" target="_blank" class="support-card telegram">
+                        <i class="fa-brands fa-telegram"></i>
+                        <span>Telegram Us</span>
+                    </a>
+                    <a href="mailto:fastmailesupport@gmail.com" class="support-card email">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Email Us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL OVERLAY -->
+    <div class="modal-overlay" id="customModalOverlay">
+        <div class="success-modal-card">
+            <div class="success-icon-circle" id="modalIconBox">
+                <i class="fa-solid fa-check" id="modalIcon"></i>
+            </div>
+            <h3 id="modalTitle">Notification</h3>
+            <p id="modalDesc">Message content goes here.</p>
+            <button class="modal-ok-btn" onclick="closeCustomModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL VIEW -->
+    <div id="productDetailSection" class="section-view">
+        <button class="back-btn" onclick="goBackToPrevious()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+
+        <div class="detail-hero-card">
+            <img src="" alt="" class="detail-hero-img" id="dImg">
+            <div>
+                <div class="detail-stock-pill" id="dStockPill">Ready to order</div>
+            </div>
+        </div>
+
+        <div class="detail-box">
+            <div class="detail-title" id="dName">Product Name</div>
+            <div class="detail-sub" id="dSubText">Ready to order</div>
+            
+            <div class="detail-label">STARTING / UNIT PRICE</div>
+            <div class="detail-price" id="dUnitPrice">৳ 14.00</div>
+
+            <div class="detail-badges">
+                <div class="d-badge green"><i class="fa-solid fa-clock"></i> <span id="dDeliveryTime">Instant</span></div>
+                <div class="d-badge green"><i class="fa-solid fa-circle-check"></i> Ready to order</div>
+                <div class="d-badge orange"><i class="fa-solid fa-fire"></i> <span id="dSold">538 sold</span></div>
+            </div>
+        </div>
+
+        <div class="detail-box" id="dSelectionBox"></div>
+
+        <div class="detail-box">
+            <div class="detail-sec-header"><span>PRODUCT DETAILS</span></div>
+            <div class="detail-desc-list" id="dFullDetails"></div>
+        </div>
+
+        <div class="detail-checkout-bar">
+            <div>
+                <div style="font-size: 11px; color: var(--text-muted);">TOTAL PRICE</div>
+                <div style="font-size: 22px; font-weight: 800; color: var(--secondary-glow);" id="dTotalPrice">৳ 14.00</div>
+            </div>
+            <a href="#" id="dOrderBtn" target="_blank" class="buy-btn" style="padding: 12px 24px; font-size: 14.5px; width: auto;">
+                <i class="fa-solid fa-cart-shopping"></i> <span id="dBtnText">Buy now</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content-grid">
+            <div class="footer-col">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
+                    <i class="fa-solid fa-shield-halved" style="color: #ff8c38; font-size: 20px;"></i>
+                    <h3 style="margin-bottom: 0; font-size: 18px;">Fast Shop</h3>
+                </div>
+                <p>Trusted digital product store in Bangladesh with fast delivery, clear support, and secure payment options.</p>
+                
+                <div class="footer-contact-info">
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Bangladesh</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+880 1740-249310</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>fastmailesupport@gmail.com</span>
+                    </div>
+                </div>
+
+                <div class="footer-social-row">
+                    <a href="https://facebook.com" target="_blank" class="footer-social-btn" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://t.me/FastMaileSupport" target="_blank" class="footer-social-btn" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="https://wa.me/8801740249310" target="_blank" class="footer-social-btn" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Information</h3>
+                <ul class="footer-links-list">
+                    <li><a href="#" onclick="switchTab('home', document.querySelectorAll('.nav-item')[0])">About us</a></li>
+                    <li><a href="https://wa.me/8801740249310" target="_blank">Contact us</a></li>
+                    <li><a href="#" onclick="switchTab('refund', null)">Terms & Conditions</a></li>
+                    <li><a href="#" onclick="switchTab('refund', null)">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul class="footer-links-list">
+                    <li><a href="https://t.me/FastMaileSupport" target="_blank">Support Center</a></li>
+                    <li><a href="#" onclick="showModal('How to Order', '1. Select your desired product.\n2. Choose options & quantity.\n3. Complete payment and click Buy now to chat on WhatsApp.', 'info')">How to Order</a></li>
+                    <li><a href="#" onclick="switchTab('deposit', document.querySelectorAll('.nav-item')[2])">Payment Options</a></li>
+                    <li><a href="#" onclick="switchTab('refund', null)">Refund Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+            <div class="footer-copyright">
+                © 2026 Fast Shop. All Rights Reserved.
+            </div>
+            <div class="footer-payment-badges">
+                <img src="https://seeklogo.com/images/B/bkash-logo-FBB25EDF56-seeklogo.com.png" alt="BKash" class="pay-badge-img">
+                <img src="https://seeklogo.com/images/N/nagad-logo-A2DE3F1545-seeklogo.com.png" alt="Nagad" class="pay-badge-img">
+                <img src="https://seeklogo.com/images/D/dutch-bangla-rocket-logo-B4A45A9522-seeklogo.com.png" alt="Rocket" class="pay-badge-img">
+                <img src="https://cryptologos.cc/logos/binance-coin-bnb-logo.png?v=035" alt="Binance" class="pay-badge-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa" class="pay-badge-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" class="pay-badge-img">
+            </div>
+        </div>
+    </footer>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('home', this)"><i class="fa-solid fa-house"></i><span>Home</span></button>
+        <button class="nav-item" onclick="switchTab('numMail', this)"><i class="fa-solid fa-envelope-open-text"></i><span>Num & Mail</span></button>
+        <button class="nav-item deposit-center" onclick="switchTab('deposit', this)">
+            <div class="deposit-icon-box"><i class="fa-solid fa-wallet"></i></div>
+            <span>Deposit</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('proxy', this)"><i class="fa-solid fa-globe"></i><span>Proxy</span></button>
+        <button class="nav-item" onclick="switchTab('profile', this)"><i class="fa-solid fa-user"></i><span>Account</span></button>
+    </nav>
+
+    <script>
+        function makeBadgeIcon(label, bg1, bg2, fg = '#ffffff') {
+            const safeLabel = String(label).slice(0, 6);
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${bg1}"/>
+                        <stop offset="100%" stop-color="${bg2}"/>
+                    </linearGradient>
+                </defs>
+                <rect x="14" y="14" width="132" height="132" rx="34" fill="url(#g)"/>
+                <text x="80" y="90" text-anchor="middle" dominant-baseline="middle" fill="${fg}" font-family="Poppins, Arial, sans-serif" font-size="30" font-weight="800">${safeLabel}</text>
+            </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        let slideIndex = 0;
+        const slides = document.getElementById('bannerSlides');
+        const dots = document.querySelectorAll('.slider-dot');
+        const totalSlides = 3;
+
+        function showSlide(index) {
+            slideIndex = (index + totalSlides) % totalSlides;
+            if (slides) {
+                slides.style.transform = `translateX(-${slideIndex * 100}%)`;
+            }
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === slideIndex);
+            });
+        }
+
+        function currentSlide(index) {
+            showSlide(index);
+        }
+
+        setInterval(() => {
+            showSlide(slideIndex + 1);
+        }, 3000);
+
+        let isLoggedIn = localStorage.getItem('siteIsLoggedIn') === 'true' || true;
+        let currentUser = {
+            name: "অন্তর কুমার",
+            email: "antorsaha1@gmail.com",
+            avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80"
+        };
+
+        function updateAuthUI() {
+            const headerGreeting = document.getElementById('headerUserGreeting');
+            if (isLoggedIn) {
+                headerGreeting.style.display = 'flex';
+                document.getElementById('headerUserName').innerText = currentUser.name;
+            } else {
+                headerGreeting.style.display = 'none';
+            }
+            renderProfileSection();
+        }
+
+        function renderProfileSection() {
+            const profileSec = document.getElementById('profileSection');
+            if (!isLoggedIn) {
+                profileSec.innerHTML = `
+                    <div class="login-container">
+                        <div class="login-header">
+                            <h2>Welcome Back</h2>
+                            <p>Sign in to your account to continue</p>
+                        </div>
+                        <button class="google-login-btn" onclick="handleGoogleSignIn()">
+                            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google">
+                            Continue with Google
+                        </button>
+                        <div class="login-divider">or sign in with email</div>
+                        <form onsubmit="event.preventDefault(); handleEmailLogin();">
+                            <div class="login-form-group">
+                                <label>Email Address</label>
+                                <div class="login-input-wrapper">
+                                    <input type="email" id="loginEmail" placeholder="Enter your email..." required>
+                                </div>
+                            </div>
+                            <div class="login-form-group">
+                                <label>Password</label>
+                                <div class="login-input-wrapper">
+                                    <input type="password" id="loginPass" placeholder="••••••••" required>
+                                </div>
+                            </div>
+                            <div class="login-options-row">
+                                <label class="remember-me"><input type="checkbox" checked> Remember me</label>
+                                <a href="#" class="forgot-pass" onclick="showModal('Password Reset', 'Password reset instructions sent to your email.', 'info')">Forgot password?</a>
+                            </div>
+                            <button type="submit" class="login-submit-btn">Sign In</button>
+                        </form>
+                    </div>
+                `;
+            } else {
+                profileSec.innerHTML = `
+                    <div class="dashboard-container">
+                        <div class="dashboard-top-tabs">
+                            <button class="dash-tab active"><i class="fa-regular fa-user"></i> Profile</button>
+                            <button class="dash-tab" onclick="showModal('My Orders', 'You have 3 active orders running.', 'info')"><i class="fa-solid fa-box-open"></i> My Orders</button>
+                            <button class="dash-tab" onclick="switchTab('deposit', document.querySelectorAll('.nav-item')[2])"><i class="fa-solid fa-wallet"></i> Wallet</button>
+                            <button class="dash-tab" onclick="showModal('Security', 'Account is secured with 2FA & SSL.', 'info')"><i class="fa-solid fa-shield-halved"></i> Security</button>
+                        </div>
+
+                        <div class="dash-header-row">
+                            <h2>Profile</h2>
+                            <button class="edit-profile-btn" onclick="showModal('Edit Profile', 'Edit profile mode enabled.', 'info')">
+                                <i class="fa-solid fa-pen"></i> Edit
+                            </button>
+                        </div>
+
+                        <div class="dash-info-list">
+                            <div class="dash-info-card">
+                                <div class="dash-icon-box"><i class="fa-regular fa-user"></i></div>
+                                <div class="dash-info-content">
+                                    <span class="dash-info-label">Full Name</span>
+                                    <span class="dash-info-val">${currentUser.name}</span>
+                                </div>
+                            </div>
+
+                            <div class="dash-info-card">
+                                <div class="dash-icon-box"><i class="fa-regular fa-envelope"></i></div>
+                                <div class="dash-info-content" style="flex-direction: row; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <span class="dash-info-label" style="display:block;">Email</span>
+                                        <span class="dash-info-val">${currentUser.email}</span>
+                                    </div>
+                                    <span class="verified-pill"><i class="fa-solid fa-circle-check"></i> Verified</span>
+                                </div>
+                            </div>
+
+                            <div class="dash-info-card">
+                                <div class="dash-icon-box"><i class="fa-solid fa-phone"></i></div>
+                                <div class="dash-info-content">
+                                    <span class="dash-info-label">Phone Number</span>
+                                    <span class="dash-info-val muted">Not added</span>
+                                </div>
+                            </div>
+
+                            <div class="dash-info-card">
+                                <div class="dash-icon-box"><i class="fa-brands fa-whatsapp"></i></div>
+                                <div class="dash-info-content">
+                                    <span class="dash-info-label">WhatsApp</span>
+                                    <span class="dash-info-val muted">Not added</span>
+                                </div>
+                            </div>
+
+                            <div class="dash-info-card">
+                                <div class="dash-icon-box"><i class="fa-solid fa-location-dot"></i></div>
+                                <div class="dash-info-content">
+                                    <span class="dash-info-label">Address</span>
+                                    <span class="dash-info-val muted">Not added</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dash-menu-links">
+                            <a href="https://wa.me/8801740249310" target="_blank" class="dash-menu-item">
+                                <div class="dash-menu-item-left"><i class="fa-solid fa-headset"></i> Support</div>
+                                <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); font-size: 12px;"></i>
+                            </a>
+                            <a href="#" onclick="switchTab('refund', null)" class="dash-menu-item">
+                                <div class="dash-menu-item-left"><i class="fa-solid fa-rotate-left"></i> Refund Request</div>
+                                <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); font-size: 12px;"></i>
+                            </a>
+                            <a href="#" onclick="switchTab('refund', null)" class="dash-menu-item">
+                                <div class="dash-menu-item-left"><i class="fa-solid fa-shield-cat"></i> Refund Policy</div>
+                                <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); font-size: 12px;"></i>
+                            </a>
+                            <a href="#" onclick="handleLogout()" class="dash-menu-item logout">
+                                <div class="dash-menu-item-left"><i class="fa-solid fa-right-from-bracket"></i> Logout</div>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function handleGoogleSignIn() {
+            showModal('Google Sign-In', 'Google Sign-In popup initiated successfully.', 'info');
+            setTimeout(() => {
+                isLoggedIn = true;
+                localStorage.setItem('siteIsLoggedIn', 'true');
+                updateAuthUI();
+            }, 1000);
+        }
+
+        function handleEmailLogin() {
+            isLoggedIn = true;
+            localStorage.setItem('siteIsLoggedIn', 'true');
+            showModal('Success!', 'Logged in successfully! Welcome back.', 'success');
+            updateAuthUI();
+        }
+
+        function handleLogout() {
+            isLoggedIn = false;
+            localStorage.setItem('siteIsLoggedIn', 'false');
+            showModal('Logged Out', 'Logged out successfully from your account.', 'info');
+            updateAuthUI();
+        }
+
+        function showModal(title, desc, type = 'success') {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            const iconBox = document.getElementById('modalIconBox');
+            const icon = document.getElementById('modalIcon');
+            
+            if(type === 'info') {
+                iconBox.className = 'success-icon-circle info';
+                icon.className = 'fa-solid fa-info';
+            } else {
+                iconBox.className = 'success-icon-circle';
+                icon.className = 'fa-solid fa-check';
+            }
+            document.getElementById('customModalOverlay').classList.add('active');
+        }
+
+        function closeCustomModal() {
+            document.getElementById('customModalOverlay').classList.remove('active');
+        }
+
+        const depositGateways = [
+            { id: 'bkash1', name: 'BKash', number: '01700-111111', logo: 'https://cdn.iconscout.com/icon/free/png-256/free-bkash-logo-icon-download-in-svg-png-gif-file-formats--mobile-financial-service-brand-vol-7-pack-logos-icons-3215352.png?f=webp&w=256' },
+            { id: 'nagad', name: 'Nagad', number: '01700-222222', logo: 'https://seeklogo.com/images/N/nagad-logo-A2DE3F1545-seeklogo.com.png' },
+            { id: 'rocket', name: 'Rocket', number: '01700-3333333', logo: 'https://seeklogo.com/images/DB/dutch-bangla-rocket-logo-B4A45A9522-seeklogo.com.png' },
+            { id: 'upay', name: 'Upay', number: '01700-444444', logo: makeBadgeIcon('UPAY', '#f59e0b', '#d97706') },
+            { id: 'binance', name: 'Binance UID', number: '987654321 (UID)', logo: 'https://cryptologos.cc/logos/binance-coin-bnb-logo.png?v=035' },
+            { id: 'bkash2', name: 'BKash', number: '01700-555555', logo: 'https://cdn.iconscout.com/icon/free/png-256/free-bkash-logo-icon-download-in-svg-png-gif-file-formats--mobile-financial-service-brand-vol-7-pack-logos-icons-3215352.png?f=webp&w=256' },
+            { id: 'brac', name: 'BRAC Bank PLC', number: '1501-2039-4859-001', logo: makeBadgeIcon('BRAC', '#0284c7', '#0369a1') },
+            { id: 'dbbl', name: 'Dutch Bangla Bank', number: '126-101-998822', logo: 'https://seeklogo.com/images/D/dutch-bangla-bank-limited-logo-B763784EDD-seeklogo.com.png' }
+        ];
+
+        let selectedGatewayId = 'nagad';
+
+        function renderDepositGateways() {
+            const grid = document.getElementById('gatewayGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            depositGateways.forEach(gw => {
+                const isSelected = gw.id === selectedGatewayId;
+                const card = document.createElement('div');
+                card.className = `gateway-card ${isSelected ? 'active' : ''}`;
+                card.onclick = () => selectGateway(gw.id);
+
+                card.innerHTML = `
+                    <img src="${gw.logo}" alt="${gw.name}" class="gateway-logo" onerror="this.src='${makeBadgeIcon('PAY', '#4c828c', '#2f6670')}'">
+                    <span class="gateway-name">${gw.name}</span>
+                `;
+                grid.appendChild(card);
+            });
+
+            const activeGw = depositGateways.find(g => g.id === selectedGatewayId);
+            if (activeGw) {
+                document.getElementById('selectedGatewayLogo').src = activeGw.logo;
+                document.getElementById('selectedGatewayNumber').innerText = activeGw.number;
+                document.getElementById('selectedGatewayLabel').innerText = `${activeGw.name} Number / Account`;
+                document.getElementById('instrWalletName').innerText = activeGw.name;
+            }
+        }
+
+        function selectGateway(id) {
+            selectedGatewayId = id;
+            renderDepositGateways();
+        }
+
+        function toggleInstructions() {
+            const toggle = document.getElementById('instructionToggle');
+            const content = document.getElementById('instructionContent');
+            toggle.classList.toggle('open');
+            content.classList.toggle('show');
+        }
+
+        function copyPaymentNumber() {
+            const num = document.getElementById('selectedGatewayNumber').innerText;
+            navigator.clipboard.writeText(num);
+            showModal('Copied!', `Number ${num} copied to clipboard.`, 'success');
+        }
+
+        const USDT_RATE = 120;
+        let currentCurrency = localStorage.getItem('siteCurrency') || 'BDT';
+        const userWalletBDT = 2104.81;
+
+        function formatPrice(bdtAmount, decimals = 2) {
+            if (currentCurrency === 'USDT') {
+                let usdt = bdtAmount / USDT_RATE;
+                let precision = usdt < 0.1 ? 4 : 2;
+                return `$ ${usdt.toFixed(precision)}`;
+            } else {
+                return `৳ ${bdtAmount.toFixed(decimals)}`;
+            }
+        }
+
+        const products = [
+            // Existing Mail & Social Products
+            {
+                id: 1,
+                category: 'email',
+                mailType: 'hotmail_com',
+                mode: 'quantity',
+                name: "Hotmail Trusted V1",
+                image: "https://cdn-icons-png.flaticon.com/512/732/732200.png",
+                stockCount: 45768,
+                stockText: "45.7k PCS",
+                sold: "2,012 sold",
+                unitPrice: 0.57,
+                delivery: "Instant",
+                shortDesc: "Hotmail trusted account with high longevity.",
+                fullDetails: `<p>100% original and trusted Hotmail accounts. Instant automated delivery right after payment confirmation.</p>`
+            },
+            {
+                id: 2,
+                category: 'email',
+                mailType: 'outlook_com',
+                mode: 'quantity',
+                name: "Outlook.com | OAuth2",
+                image: "https://cdn-icons-png.flaticon.com/512/732/732221.png",
+                stockCount: 48200,
+                stockText: "48k PCS",
+                sold: "1,420 sold",
+                unitPrice: 0.48,
+                delivery: "Instant",
+                shortDesc: "Outlook.com | OAuth2 | 12-36 Months | Original.",
+                fullDetails: `<p>Aged and high-trusted Outlook accounts (12 to 36 months old). Full OAuth2 token supported.</p>`
+            },
+
+            // ALL PROXY ITEMS FROM VIDEO (23578.mp4)
+            {
+                id: 201,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "9 proxy",
+                image: makeBadgeIcon("9proxy", "#0284c7", "#0369a1"),
+                stockCount: 999,
+                stockText: "100 MB - 10 GB",
+                sold: "538 sold",
+                unitPrice: 14.00,
+                delivery: "Instant",
+                shortDesc: "9 proxy residential traffic plans (100 MB - 10 GB).",
+                plans: [
+                    { label: "100 MB", price: 14.00 },
+                    { label: "1 GB", price: 95.00 },
+                    { label: "5 GB", price: 450.00 },
+                    { label: "10 GB", price: 880.00 }
+                ],
+                fullDetails: `<p>9 proxy high-speed rotating residential proxy packages (100 MB - 10 GB). Ready to order with instant delivery.</p>`
+            },
+            {
+                id: 202,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "owlproxy",
+                image: makeBadgeIcon("OWL", "#0ea5e9", "#0284c7"),
+                stockCount: 999,
+                stockText: "50 MB - 5 GB",
+                sold: "445 sold",
+                unitPrice: 8.00,
+                delivery: "Instant",
+                shortDesc: "owlproxy clean residential data plans (50 MB - 5 GB).",
+                plans: [
+                    { label: "50 MB", price: 8.00 },
+                    { label: "500 MB", price: 55.00 },
+                    { label: "1 GB", price: 100.00 },
+                    { label: "5 GB", price: 470.00 }
+                ],
+                fullDetails: `<p>owlproxy reliable data packages from 50 MB up to 5 GB. Ready to order.</p>`
+            },
+            {
+                id: 203,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "h143 proxy",
+                image: makeBadgeIcon("H143", "#ef4444", "#b91c1c"),
+                stockCount: 999,
+                stockText: "100 MB - 10 GB",
+                sold: "269 sold",
+                unitPrice: 3.00,
+                delivery: "Instant",
+                shortDesc: "h143 proxy ultra-low cost plans (100 MB - 10 GB).",
+                plans: [
+                    { label: "100 MB", price: 3.00 },
+                    { label: "1 GB", price: 28.00 },
+                    { label: "5 GB", price: 135.00 },
+                    { label: "10 GB", price: 260.00 }
+                ],
+                fullDetails: `<p>h143 proxy budget-friendly traffic packages (100 MB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 204,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "711 proxy",
+                image: makeBadgeIcon("711", "#2563eb", "#1d4ed8"),
+                stockCount: 999,
+                stockText: "100 MB - 10 GB",
+                sold: "253 sold",
+                unitPrice: 10.00,
+                delivery: "Instant",
+                shortDesc: "711 proxy fast rotating traffic (100 MB - 10 GB).",
+                plans: [
+                    { label: "100 MB", price: 10.00 },
+                    { label: "1 GB", price: 85.00 },
+                    { label: "5 GB", price: 400.00 },
+                    { label: "10 GB", price: 780.00 }
+                ],
+                fullDetails: `<p>711 proxy residential data plans from 100 MB to 10 GB. Ready to order.</p>`
+            },
+            {
+                id: 205,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "rapidproxy",
+                image: makeBadgeIcon("RAPID", "#f97316", "#16a34a"),
+                stockCount: 999,
+                stockText: "200 MB - 10 GB",
+                sold: "70 sold",
+                unitPrice: 25.00,
+                delivery: "Instant",
+                shortDesc: "rapidproxy high-speed plans (200 MB - 10 GB).",
+                plans: [
+                    { label: "200 MB", price: 25.00 },
+                    { label: "1 GB", price: 110.00 },
+                    { label: "5 GB", price: 520.00 },
+                    { label: "10 GB", price: 1000.00 }
+                ],
+                fullDetails: `<p>rapidproxy high-speed residential proxy plans (200 MB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 206,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "hub proxy",
+                image: makeBadgeIcon("HUB", "#f97316", "#ea580c"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "1 sold",
+                unitPrice: 108.00,
+                delivery: "Instant",
+                shortDesc: "hub proxy residential traffic (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 108.00 },
+                    { label: "5 GB", price: 520.00 },
+                    { label: "10 GB", price: 1020.00 }
+                ],
+                fullDetails: `<p>hub proxy clean traffic plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 207,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "miyaproxy",
+                image: makeBadgeIcon("MIYA", "#0f172a", "#f97316"),
+                stockCount: 999,
+                stockText: "1 GB - 50 GB",
+                sold: "222 sold",
+                unitPrice: 110.00,
+                delivery: "Instant",
+                shortDesc: "miyaproxy bulk & standard plans (1 GB - 50 GB).",
+                plans: [
+                    { label: "1 GB", price: 110.00 },
+                    { label: "10 GB", price: 1050.00 },
+                    { label: "50 GB", price: 4950.00 }
+                ],
+                fullDetails: `<p>miyaproxy residential traffic plans from 1 GB up to 50 GB. Ready to order.</p>`
+            },
+            {
+                id: 208,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "dataimpulse proxy",
+                image: makeBadgeIcon("DATA", "#1e3a8a", "#0284c7"),
+                stockCount: 999,
+                stockText: "1 GB - 100 GB",
+                sold: "123 sold",
+                unitPrice: 125.00,
+                delivery: "Instant",
+                shortDesc: "dataimpulse proxy high-volume traffic (1 GB - 100 GB).",
+                plans: [
+                    { label: "1 GB", price: 125.00 },
+                    { label: "10 GB", price: 1180.00 },
+                    { label: "100 GB", price: 10800.00 }
+                ],
+                fullDetails: `<p>dataimpulse proxy high-volume residential proxy packages (1 GB - 100 GB). Ready to order.</p>`
+            },
+            {
+                id: 209,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "clproxy",
+                image: makeBadgeIcon("CL", "#15803d", "#166534"),
+                stockCount: 999,
+                stockText: "1 GB - 20 GB",
+                sold: "68 sold",
+                unitPrice: 90.00,
+                delivery: "Instant",
+                shortDesc: "clproxy residential traffic plans (1 GB - 20 GB).",
+                plans: [
+                    { label: "1 GB", price: 90.00 },
+                    { label: "5 GB", price: 430.00 },
+                    { label: "20 GB", price: 1650.00 }
+                ],
+                fullDetails: `<p>clproxy residential traffic packages (1 GB - 20 GB). Ready to order.</p>`
+            },
+            {
+                id: 210,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "proxy seller",
+                image: makeBadgeIcon("SELLER", "#16a34a", "#0f172a"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "12 sold",
+                unitPrice: 150.00,
+                delivery: "Instant",
+                shortDesc: "proxy seller residential traffic (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 150.00 },
+                    { label: "5 GB", price: 720.00 },
+                    { label: "10 GB", price: 1400.00 }
+                ],
+                fullDetails: `<p>proxy seller residential proxy plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 211,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "Abc Proxy",
+                image: makeBadgeIcon("ABC", "#0284c7", "#0369a1"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "11 sold",
+                unitPrice: 225.00,
+                delivery: "Instant",
+                shortDesc: "Abc Proxy premium residential traffic (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 225.00 },
+                    { label: "5 GB", price: 1080.00 },
+                    { label: "10 GB", price: 2100.00 }
+                ],
+                fullDetails: `<p>Abc Proxy residential traffic plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 212,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "safari proxy",
+                image: makeBadgeIcon("SAFARI", "#0ea5e9", "#2563eb"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "7 sold",
+                unitPrice: 95.00,
+                delivery: "Instant",
+                shortDesc: "safari proxy residential traffic (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 95.00 },
+                    { label: "5 GB", price: 455.00 },
+                    { label: "10 GB", price: 890.00 }
+                ],
+                fullDetails: `<p>safari proxy residential traffic plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 213,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "bestproxy",
+                image: makeBadgeIcon("BEST", "#1e3a8a", "#0284c7"),
+                stockCount: 999,
+                stockText: "2 GB - 10 GB",
+                sold: "6 sold",
+                unitPrice: 285.00,
+                delivery: "Instant",
+                shortDesc: "bestproxy high-trust traffic plans (2 GB - 10 GB).",
+                plans: [
+                    { label: "2 GB", price: 285.00 },
+                    { label: "5 GB", price: 690.00 },
+                    { label: "10 GB", price: 1350.00 }
+                ],
+                fullDetails: `<p>bestproxy traffic packages from 2 GB to 10 GB. Ready to order.</p>`
+            },
+            {
+                id: 214,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "mooproxy",
+                image: makeBadgeIcon("MOO", "#0284c7", "#38bdf8"),
+                stockCount: 999,
+                stockText: "488 MB",
+                sold: "5 sold",
+                unitPrice: 25.00,
+                delivery: "Instant",
+                shortDesc: "mooproxy 488 MB data package.",
+                plans: [
+                    { label: "488 MB", price: 25.00 }
+                ],
+                fullDetails: `<p>mooproxy 488 MB clean residential data package. Ready to order.</p>`
+            },
+            {
+                id: 215,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "kafka proxy",
+                image: makeBadgeIcon("KAFKA", "#22c55e", "#eab308", "#0f172a"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "4 sold",
+                unitPrice: 97.00,
+                delivery: "Instant",
+                shortDesc: "kafka proxy residential traffic (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 97.00 },
+                    { label: "5 GB", price: 465.00 },
+                    { label: "10 GB", price: 910.00 }
+                ],
+                fullDetails: `<p>kafka proxy residential data plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 216,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "FlashProxy",
+                image: makeBadgeIcon("FLASH", "#1e293b", "#64748b"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "3 sold",
+                unitPrice: 60.00,
+                delivery: "Instant",
+                shortDesc: "FlashProxy fast data plans (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 60.00 },
+                    { label: "5 GB", price: 285.00 },
+                    { label: "10 GB", price: 550.00 }
+                ],
+                fullDetails: `<p>FlashProxy residential traffic plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 217,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "rocket proxy",
+                image: makeBadgeIcon("ROCKET", "#ef4444", "#2563eb"),
+                stockCount: 999,
+                stockText: "1 GB - 15 GB",
+                sold: "3 sold",
+                unitPrice: 150.00,
+                delivery: "Instant",
+                shortDesc: "rocket proxy data plans (1 GB - 15 GB).",
+                plans: [
+                    { label: "1 GB", price: 150.00 },
+                    { label: "5 GB", price: 710.00 },
+                    { label: "15 GB", price: 2050.00 }
+                ],
+                fullDetails: `<p>rocket proxy residential traffic plans (1 GB - 15 GB). Ready to order.</p>`
+            },
+            {
+                id: 218,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "thordata proxy",
+                image: makeBadgeIcon("THOR", "#0f172a", "#334155"),
+                stockCount: 999,
+                stockText: "1 GB - 100 GB",
+                sold: "3 sold",
+                unitPrice: 235.00,
+                delivery: "Instant",
+                shortDesc: "thordata proxy data plans (1 GB - 100 GB).",
+                plans: [
+                    { label: "1 GB", price: 235.00 },
+                    { label: "10 GB", price: 2250.00 },
+                    { label: "100 GB", price: 21000.00 }
+                ],
+                fullDetails: `<p>thordata proxy residential traffic plans (1 GB - 100 GB). Ready to order.</p>`
+            },
+            {
+                id: 219,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "bunny proxy",
+                image: makeBadgeIcon("BUNNY", "#f97316", "#0284c7"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "2 sold",
+                unitPrice: 108.00,
+                delivery: "Instant",
+                shortDesc: "bunny proxy residential traffic (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 108.00 },
+                    { label: "5 GB", price: 520.00 },
+                    { label: "10 GB", price: 1010.00 }
+                ],
+                fullDetails: `<p>bunny proxy residential traffic plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 220,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "metamax proxy",
+                image: makeBadgeIcon("META", "#dc2626", "#111827"),
+                stockCount: 999,
+                stockText: "10 GB - 20 GB",
+                sold: "2 sold",
+                unitPrice: 82.00,
+                delivery: "Instant",
+                shortDesc: "metamax proxy data plans (10 GB - 20 GB).",
+                plans: [
+                    { label: "10 GB", price: 82.00 },
+                    { label: "20 GB", price: 155.00 }
+                ],
+                fullDetails: `<p>metamax proxy traffic plans (10 GB - 20 GB). Ready to order.</p>`
+            },
+            {
+                id: 221,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "helodata proxy",
+                image: makeBadgeIcon("HELO", "#0284c7", "#0369a1"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "1 sold",
+                unitPrice: 135.00,
+                delivery: "Instant",
+                shortDesc: "helodata proxy residential traffic (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 135.00 },
+                    { label: "5 GB", price: 650.00 },
+                    { label: "10 GB", price: 1260.00 }
+                ],
+                fullDetails: `<p>helodata proxy residential traffic plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 222,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "iprocket proxy",
+                image: makeBadgeIcon("IPROCK", "#16a34a", "#15803d"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "1 sold",
+                unitPrice: 108.00,
+                delivery: "Instant",
+                shortDesc: "iprocket proxy residential traffic (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 108.00 },
+                    { label: "5 GB", price: 520.00 },
+                    { label: "10 GB", price: 1010.00 }
+                ],
+                fullDetails: `<p>iprocket proxy residential traffic plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 223,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "lokiproxy",
+                image: makeBadgeIcon("LOKI", "#0f172a", "#1e3a8a"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "1 sold",
+                unitPrice: 102.00,
+                delivery: "Instant",
+                shortDesc: "lokiproxy residential traffic (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 102.00 },
+                    { label: "5 GB", price: 490.00 },
+                    { label: "10 GB", price: 960.00 }
+                ],
+                fullDetails: `<p>lokiproxy residential traffic plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 224,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "mash proxy",
+                image: makeBadgeIcon("MASH", "#ef4444", "#dc2626"),
+                stockCount: 999,
+                stockText: "1 GB",
+                sold: "1 sold",
+                unitPrice: 120.00,
+                delivery: "Instant",
+                shortDesc: "mash proxy 1 GB residential data plan.",
+                plans: [
+                    { label: "1 GB", price: 120.00 }
+                ],
+                fullDetails: `<p>mash proxy 1 GB residential data plan. Ready to order.</p>`
+            },
+            {
+                id: 225,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "nodemaven proxy",
+                image: makeBadgeIcon("NODE", "#064e3b", "#10b981"),
+                stockCount: 999,
+                stockText: "240 MB",
+                sold: "1 sold",
+                unitPrice: 99.00,
+                delivery: "Instant",
+                shortDesc: "nodemaven proxy 240 MB data package.",
+                plans: [
+                    { label: "240 MB", price: 99.00 }
+                ],
+                fullDetails: `<p>nodemaven proxy 240 MB clean data package. Ready to order.</p>`
+            },
+            {
+                id: 226,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "nov proxy",
+                image: makeBadgeIcon("NOV", "#7c3aed", "#4f46e5"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "1 sold",
+                unitPrice: 105.00,
+                delivery: "Instant",
+                shortDesc: "nov proxy residential traffic (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 105.00 },
+                    { label: "5 GB", price: 505.00 },
+                    { label: "10 GB", price: 990.00 }
+                ],
+                fullDetails: `<p>nov proxy residential traffic plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 227,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "proxy001",
+                image: makeBadgeIcon("P001", "#0284c7", "#0369a1"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "1 sold",
+                unitPrice: 108.00,
+                delivery: "Instant",
+                shortDesc: "proxy001 residential traffic (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 108.00 },
+                    { label: "5 GB", price: 520.00 },
+                    { label: "10 GB", price: 1010.00 }
+                ],
+                fullDetails: `<p>proxy001 residential traffic plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 228,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "1024 proxy",
+                image: makeBadgeIcon("1024", "#0ea5e9", "#1d4ed8"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "Ready to order",
+                unitPrice: 108.00,
+                delivery: "Instant",
+                shortDesc: "1024 proxy residential traffic (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 108.00 },
+                    { label: "5 GB", price: 520.00 },
+                    { label: "10 GB", price: 1010.00 }
+                ],
+                fullDetails: `<p>1024 proxy residential traffic plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 229,
+                category: 'proxy',
+                proxyType: 'ip',
+                mode: 'plan',
+                planTitle: "SELECT IP COUNT",
+                name: "711 proxy ips",
+                image: makeBadgeIcon("711IP", "#2563eb", "#ef4444"),
+                stockCount: 999,
+                stockText: "25 IPs - 1000 IPs",
+                sold: "Ready to order",
+                unitPrice: 183.00,
+                delivery: "Instant",
+                shortDesc: "711 proxy ips dedicated/static IP pool (25 IPs - 1000 IPs).",
+                plans: [
+                    { label: "25 IPs", price: 183.00 },
+                    { label: "100 IPs", price: 690.00 },
+                    { label: "1000 IPs", price: 6200.00 }
+                ],
+                fullDetails: `<p>711 proxy ips packages from 25 IPs up to 1000 IPs. Ready to order.</p>`
+            },
+            {
+                id: 230,
+                category: 'proxy',
+                proxyType: 'ip',
+                mode: 'plan',
+                planTitle: "SELECT IP COUNT",
+                name: "9 proxy ips",
+                image: makeBadgeIcon("9IP", "#0284c7", "#ef4444"),
+                stockCount: 999,
+                stockText: "10 IPs - 1000 IPs",
+                sold: "Ready to order",
+                unitPrice: 41.00,
+                delivery: "Instant",
+                shortDesc: "9 proxy ips packages (10 IPs - 1000 IPs).",
+                plans: [
+                    { label: "10 IPs", price: 41.00 },
+                    { label: "100 IPs", price: 380.00 },
+                    { label: "1000 IPs", price: 3500.00 }
+                ],
+                fullDetails: `<p>9 proxy ips packages from 10 IPs up to 1000 IPs. Ready to order.</p>`
+            },
+            {
+                id: 231,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "922 proxy",
+                image: makeBadgeIcon("922", "#1d4ed8", "#ef4444"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "Ready to order",
+                unitPrice: 115.00,
+                delivery: "Instant",
+                shortDesc: "922 proxy residential traffic (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 115.00 },
+                    { label: "5 GB", price: 550.00 },
+                    { label: "10 GB", price: 1080.00 }
+                ],
+                fullDetails: `<p>922 proxy residential traffic plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 232,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "b2 proxy",
+                image: makeBadgeIcon("B2", "#2563eb", "#0284c7"),
+                stockCount: 999,
+                stockText: "1 GB - 10 GB",
+                sold: "Ready to order",
+                unitPrice: 122.00,
+                delivery: "Instant",
+                shortDesc: "b2 proxy residential traffic (1 GB - 10 GB).",
+                plans: [
+                    { label: "1 GB", price: 122.00 },
+                    { label: "5 GB", price: 585.00 },
+                    { label: "10 GB", price: 1140.00 }
+                ],
+                fullDetails: `<p>b2 proxy residential traffic plans (1 GB - 10 GB). Ready to order.</p>`
+            },
+            {
+                id: 233,
+                category: 'proxy',
+                proxyType: 'ip',
+                mode: 'plan',
+                planTitle: "SELECT IP COUNT",
+                name: "cl proxy ips",
+                image: makeBadgeIcon("CLIP", "#16a34a", "#ef4444"),
+                stockCount: 999,
+                stockText: "25 IPs - 1000 IPs",
+                sold: "Ready to order",
+                unitPrice: 183.00,
+                delivery: "Instant",
+                shortDesc: "cl proxy ips packages (25 IPs - 1000 IPs).",
+                plans: [
+                    { label: "25 IPs", price: 183.00 },
+                    { label: "100 IPs", price: 690.00 },
+                    { label: "1000 IPs", price: 6200.00 }
+                ],
+                fullDetails: `<p>cl proxy ips packages from 25 IPs up to 1000 IPs. Ready to order.</p>`
+            },
+            {
+                id: 234,
+                category: 'proxy',
+                proxyType: 'ip',
+                mode: 'plan',
+                planTitle: "SELECT IP COUNT",
+                name: "loki proxy ips",
+                image: makeBadgeIcon("LOKIIP", "#15803d", "#ef4444"),
+                stockCount: 999,
+                stockText: "10 IPs - 1000 IPs",
+                sold: "Ready to order",
+                unitPrice: 183.00,
+                delivery: "Instant",
+                shortDesc: "loki proxy ips packages (10 IPs - 1000 IPs).",
+                plans: [
+                    { label: "10 IPs", price: 183.00 },
+                    { label: "100 IPs", price: 1650.00 },
+                    { label: "1000 IPs", price: 14800.00 }
+                ],
+                fullDetails: `<p>loki proxy ips packages from 10 IPs up to 1000 IPs. Ready to order.</p>`
+            },
+            {
+                id: 235,
+                category: 'proxy',
+                proxyType: 'ip',
+                mode: 'plan',
+                planTitle: "SELECT IP COUNT",
+                name: "miya proxy ips",
+                image: makeBadgeIcon("MIYAIP", "#0f172a", "#ef4444"),
+                stockCount: 999,
+                stockText: "25 IPs - 1000 IPs",
+                sold: "Ready to order",
+                unitPrice: 161.00,
+                delivery: "Instant",
+                shortDesc: "miya proxy ips packages (25 IPs - 1000 IPs).",
+                plans: [
+                    { label: "25 IPs", price: 161.00 },
+                    { label: "100 IPs", price: 610.00 },
+                    { label: "1000 IPs", price: 5600.00 }
+                ],
+                fullDetails: `<p>miya proxy ips packages from 25 IPs up to 1000 IPs. Ready to order.</p>`
+            },
+            {
+                id: 236,
+                category: 'proxy',
+                proxyType: 'ip',
+                mode: 'plan',
+                planTitle: "SELECT IP COUNT",
+                name: "nov proxy ips",
+                image: makeBadgeIcon("NOVIP", "#7c3aed", "#ef4444"),
+                stockCount: 999,
+                stockText: "10 IPs - 1000 IPs",
+                sold: "Ready to order",
+                unitPrice: 185.00,
+                delivery: "Instant",
+                shortDesc: "nov proxy ips packages (10 IPs - 1000 IPs).",
+                plans: [
+                    { label: "10 IPs", price: 185.00 },
+                    { label: "100 IPs", price: 1680.00 },
+                    { label: "1000 IPs", price: 15000.00 }
+                ],
+                fullDetails: `<p>nov proxy ips packages from 10 IPs up to 1000 IPs. Ready to order.</p>`
+            },
+            {
+                id: 237,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "proxy deal",
+                image: makeBadgeIcon("DEAL", "#ec4899", "#db2777"),
+                stockCount: 999,
+                stockText: "1 GB - 2 GB",
+                sold: "Ready to order",
+                unitPrice: 105.00,
+                delivery: "Instant",
+                shortDesc: "proxy deal special combo plans (1 GB - 2 GB).",
+                plans: [
+                    { label: "1 GB", price: 105.00 },
+                    { label: "2 GB", price: 200.00 }
+                ],
+                fullDetails: `<p>proxy deal special value plans (1 GB - 2 GB). Ready to order.</p>`
+            },
+            {
+                id: 238,
+                category: 'proxy',
+                proxyType: 'ip',
+                mode: 'plan',
+                planTitle: "SELECT IP COUNT",
+                name: "proxy seller ips",
+                image: makeBadgeIcon("SLR IP", "#16a34a", "#ef4444"),
+                stockCount: 999,
+                stockText: "1 IPs - 5 IPs",
+                sold: "Ready to order",
+                unitPrice: 602.00,
+                delivery: "Instant",
+                shortDesc: "proxy seller ips dedicated plans (1 IPs - 5 IPs).",
+                plans: [
+                    { label: "1 IPs", price: 602.00 },
+                    { label: "5 IPs", price: 2850.00 }
+                ],
+                fullDetails: `<p>proxy seller ips dedicated packages from 1 IPs up to 5 IPs. Ready to order.</p>`
+            },
+            {
+                id: 239,
+                category: 'proxy',
+                proxyType: 'residential',
+                mode: 'plan',
+                planTitle: "SELECT PACKAGE",
+                name: "swift proxy",
+                image: makeBadgeIcon("SWIFT", "#047857", "#10b981"),
+                stockCount: 999,
+                stockText: "10 GB - 50 GB",
+                sold: "Ready to order",
+                unitPrice: 1100.00,
+                delivery: "Instant",
+                shortDesc: "swift proxy high-capacity plans (10 GB - 50 GB).",
+                plans: [
+                    { label: "10 GB", price: 1100.00 },
+                    { label: "50 GB", price: 5100.00 }
+                ],
+                fullDetails: `<p>swift proxy large capacity residential plans (10 GB - 50 GB). Ready to order.</p>`
+            },
+
+            // Social Subscriptions
+            {
+                id: 101,
+                category: 'social',
+                mode: 'plan',
+                planTitle: "SUBSCRIPTION PLAN",
+                name: "Canva Pro – 1 Year",
+                image: "https://cdn-icons-png.flaticon.com/512/3855/3855909.png",
+                stockCount: 1200,
+                stockText: "1 Year",
+                sold: "940 sold",
+                unitPrice: 350.00,
+                delivery: "Instant",
+                shortDesc: "Canva Pro official team invite for 1 full year access.",
+                plans: [{ label: "1 Year Access", price: 350.00 }],
+                fullDetails: `<p>Get 1 full year of Canva Pro access with team invite link.</p>`
+            }
+        ];
+
+        let currentCategory = 'all';
+        let currentMailCategory = 'all';
+        let currentProxyCategory = 'all';
+        let showOnlyBookmarks = false;
+        let bookmarkedIds = JSON.parse(localStorage.getItem('bookmarkedProducts')) || [];
+        let lastActiveTab = 'home';
+        const whatsappNumber = "8801740249310";
+
+        let activeProduct = null;
+        let detailQty = 1;
+        let selectedPlanIndex = 0;
+        let selectedFileFormat = 'CSV';
+
+        function setCurrency(curr) {
+            currentCurrency = curr;
+            localStorage.setItem('siteCurrency', curr);
+            updateCurrencyUI();
+        }
+
+        function toggleCurrency() {
+            setCurrency(currentCurrency === 'BDT' ? 'USDT' : 'BDT');
+        }
+
+        function updateCurrencyUI() {
+            document.getElementById('headerCurrBtn').innerText = currentCurrency;
+            if (currentCurrency === 'USDT') {
+                document.getElementById('headerWalletDisplay').innerText = `$ ${(userWalletBDT / USDT_RATE).toFixed(2)}`;
+            } else {
+                document.getElementById('headerWalletDisplay').innerText = `৳ ${Math.floor(userWalletBDT).toLocaleString()}`;
+            }
+
+            renderProducts(document.getElementById('searchInput').value);
+            if (activeProduct && document.getElementById('productDetailSection').classList.contains('active')) {
+                renderDetailSelectionBox();
+                updateDetailCalculation();
+            }
+        }
+
+        function renderProducts(filterText = '') {
+            const grid = document.getElementById('productGrid');
+            const numMailGrid = document.getElementById('numMailGrid');
+            const proxyGrid = document.getElementById('proxyGrid');
+            
+            if(!grid) return;
+            grid.innerHTML = '';
+            numMailGrid.innerHTML = '';
+            proxyGrid.innerHTML = '';
+
+            const filtered = products.filter(p => {
+                const matchesCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchesSearch = p.name.toLowerCase().includes(filterText.toLowerCase());
+                const matchesFav = !showOnlyBookmarks || bookmarkedIds.includes(p.id);
+                return matchesCat && matchesSearch && matchesFav;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 30px;">No products found!</p>`;
+            } else {
+                filtered.forEach(product => grid.appendChild(createCard(product)));
+            }
+
+            const mailFiltered = products.filter(p => {
+                if (p.category !== 'email') return false;
+                if (currentMailCategory === 'all') return true;
+                return p.mailType === currentMailCategory;
+            });
+
+            if (mailFiltered.length === 0) {
+                numMailGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 30px;">No mail products found in this category!</p>`;
+            } else {
+                mailFiltered.forEach(product => numMailGrid.appendChild(createCard(product)));
+            }
+
+            const proxyFiltered = products.filter(p => {
+                if (p.category !== 'proxy') return false;
+                if (currentProxyCategory === 'all') return true;
+                return p.proxyType === currentProxyCategory;
+            });
+
+            if (proxyFiltered.length === 0) {
+                proxyGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 30px;">No proxy products found!</p>`;
+            } else {
+                proxyFiltered.forEach(product => proxyGrid.appendChild(createCard(product)));
+            }
+
+            document.getElementById('favCount').innerText = bookmarkedIds.length;
+        }
+
+        function filterMailCategory(cat, element) {
+            currentMailCategory = cat;
+            document.querySelectorAll('.mail-cat-btn').forEach(b => b.classList.remove('active'));
+            if(element) element.classList.add('active');
+            renderProducts(document.getElementById('searchInput').value);
+        }
+
+        function filterProxyCategory(cat, element) {
+            currentProxyCategory = cat;
+            document.querySelectorAll('.proxy-cat-btn').forEach(b => b.classList.remove('active'));
+            if(element) element.classList.add('active');
+            renderProducts(document.getElementById('searchInput').value);
+        }
+
+        function createCard(product) {
+            const isBookmarked = bookmarkedIds.includes(product.id);
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.onclick = (e) => {
+                if (!e.target.closest('.fav-btn')) {
+                    openProductDetail(product.id);
+                }
+            };
+
+            const soldHtml = product.sold && product.sold !== 'Ready to order'
+                ? `<div class="sold-badge"><i class="fa-solid fa-fire" style="color: #ff6a00;"></i> ${product.sold}</div>`
+                : `<div class="sold-badge" style="background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%); color: #15803d; border-color: rgba(22,163,74,0.3);"><i class="fa-solid fa-circle-check"></i> Ready to order</div>`;
+
+            const pricePrefix = product.category === 'proxy' ? 'FROM' : 'PRICE';
+
+            card.innerHTML = `
+                <div class="card-top-bar">
+                    <div class="badges-left">
+                        <div class="stock-badge">${product.stockText}</div>
+                        ${soldHtml}
+                    </div>
+                    <button class="fav-btn ${isBookmarked ? 'active' : ''}" onclick="toggleBookmark(${product.id}, event)">
+                        <i class="${isBookmarked ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                    </button>
+                </div>
+                <div class="card-img-wrapper">
+                    <img src="${product.image}" alt="${product.name}" onerror="this.src='${makeBadgeIcon('PROXY', '#4c828c', '#2f6670')}'">
+                </div>
+                <div class="card-body">
+                    <h3 class="product-title">${product.name}</h3>
+                    <p class="product-desc">${product.shortDesc}</p>
+                    <div class="card-footer">
+                        <div class="price-row">
+                            <span class="price-tag-prefix">${pricePrefix}</span>
+                            <span class="price">${formatPrice(product.unitPrice)}</span>
+                        </div>
+                        <button class="buy-btn" onclick="openProductDetail(${product.id})">
+                            <i class="fa-solid fa-cart-shopping"></i> Buy now
+                        </button>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        function openProductDetail(id) {
+            activeProduct = products.find(p => p.id === id);
+            if (!activeProduct) return;
+
+            detailQty = 1;
+            selectedPlanIndex = 0;
+            selectedFileFormat = 'CSV';
+
+            document.querySelectorAll('.section-view').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('productDetailSection').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.getElementById('dImg').src = activeProduct.image;
+            document.getElementById('dStockPill').innerHTML = `<span style="width:7px; height:7px; background:#16a34a; border-radius:50%; display:inline-block; margin-right:6px;"></span>${activeProduct.stockText || 'Ready to order'}`;
+            document.getElementById('dName').innerText = activeProduct.name;
+            document.getElementById('dSubText').innerText = activeProduct.mode === 'quantity' ? `${activeProduct.stockCount} pcs available` : `Ready to order · ${activeProduct.stockText}`;
+            document.getElementById('dDeliveryTime').innerText = activeProduct.delivery;
+            document.getElementById('dSold').innerText = activeProduct.sold || 'Ready to order';
+            document.getElementById('dFullDetails').innerHTML = activeProduct.fullDetails;
+            document.getElementById('dBtnText').innerText = 'Buy now';
+
+            renderDetailSelectionBox();
+            updateDetailCalculation();
+        }
+
+        function renderDetailSelectionBox() {
+            const box = document.getElementById('dSelectionBox');
+            if (!box) return;
+            
+            if (activeProduct.category === 'email') {
+                box.innerHTML = `
+                    <div class="detail-sec-header"><span>File format</span></div>
+                    <div class="options-grid">
+                        <div class="option-card ${selectedFileFormat === 'CSV' ? 'active' : ''}" onclick="selectFileFormat('CSV')">
+                            <div class="option-top">
+                                <h4>CSV</h4>
+                                <span class="opt-badge">BEST</span>
+                                <div class="opt-check"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                            <p>Excel & Sheets</p>
+                        </div>
+                        <div class="option-card ${selectedFileFormat === 'TXT' ? 'active' : ''}" onclick="selectFileFormat('TXT')">
+                            <div class="option-top">
+                                <h4>TXT</h4>
+                                <div class="opt-check"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                            <p>Plain text</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-sec-header" style="margin-top: 15px;">
+                        <span>QUANTITY</span>
+                        <span style="font-size:12px; color:var(--text-muted); font-weight:normal;">Max ${activeProduct.stockCount} · ${formatPrice(activeProduct.unitPrice)}/pc</span>
+                    </div>
+                    <div class="counter-box">
+                        <button class="counter-btn" onclick="changeDetailQty(-1)"><i class="fa-solid fa-minus"></i></button>
+                        <div class="counter-val" id="dQtyVal">${detailQty}</div>
+                        <button class="counter-btn" onclick="changeDetailQty(1)"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="preset-grid">
+                        ${[1, 5, 10, 25, 50, 100].map(num => `
+                            <button class="preset-btn ${detailQty === num ? 'active' : ''}" onclick="setDetailQty(${num})">${num}</button>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                box.innerHTML = `
+                    <div class="detail-sec-header"><span>${activeProduct.planTitle || 'SELECT PLAN'}</span></div>
+                    <div class="plan-grid">
+                        ${activeProduct.plans.map((plan, idx) => `
+                            <div class="plan-item ${selectedPlanIndex === idx ? 'active' : ''}" onclick="selectDetailPlan(${idx})">
+                                <i class="fa-solid fa-circle-check plan-check"></i>
+                                <h4>${plan.label}</h4>
+                                <span>${formatPrice(plan.price)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function selectFileFormat(format) {
+            selectedFileFormat = format;
+            renderDetailSelectionBox();
+            updateDetailCalculation();
+        }
+
+        function changeDetailQty(delta) {
+            let next = detailQty + delta;
+            if (next >= 1 && next <= activeProduct.stockCount) {
+                detailQty = next;
+                renderDetailSelectionBox();
+                updateDetailCalculation();
+            }
+        }
+
+        function setDetailQty(val) {
+            detailQty = val;
+            renderDetailSelectionBox();
+            updateDetailCalculation();
+        }
+
+        function selectDetailPlan(index) {
+            selectedPlanIndex = index;
+            renderDetailSelectionBox();
+            updateDetailCalculation();
+        }
+
+        function updateDetailCalculation() {
+            let unitP = activeProduct.unitPrice;
+            let totalBDT = 0;
+            let orderSummary = "";
+
+            if (activeProduct.mode === 'quantity') {
+                totalBDT = unitP * detailQty;
+                document.getElementById('dUnitPrice').innerText = formatPrice(unitP);
+                orderSummary = `${activeProduct.name} (${detailQty} pcs) [Format: ${selectedFileFormat}]`;
+            } else {
+                let chosenPlan = activeProduct.plans[selectedPlanIndex];
+                unitP = chosenPlan.price;
+                totalBDT = unitP;
+                document.getElementById('dUnitPrice').innerText = formatPrice(unitP);
+                orderSummary = `${activeProduct.name} - Plan: ${chosenPlan.label}`;
+            }
+
+            let formattedTotal = formatPrice(totalBDT);
+            document.getElementById('dTotalPrice').innerText = formattedTotal;
+
+            let msg = encodeURIComponent(`Hello, I want to order "${orderSummary}". Total Price: ${formattedTotal} (${currentCurrency})`);
+            document.getElementById('dOrderBtn').href = `https://wa.me/${whatsappNumber}?text=${msg}`;
+        }
+
+        function goBackToPrevious() {
+            document.getElementById('productDetailSection').classList.remove('active');
+            const navButtons = document.querySelectorAll('.nav-item');
+            if(lastActiveTab === 'home') switchTab('home', navButtons[0]);
+            else if(lastActiveTab === 'numMail') switchTab('numMail', navButtons[1]);
+            else if(lastActiveTab === 'proxy') switchTab('proxy', navButtons[3]);
+            else switchTab('home', navButtons[0]);
+        }
+
+        function setCategory(cat, element) {
+            currentCategory = cat;
+            showOnlyBookmarks = false;
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            element.classList.add('active');
+            renderProducts(document.getElementById('searchInput').value);
+        }
+
+        function toggleBookmarksOnly() {
+            showOnlyBookmarks = !showOnlyBookmarks;
+            switchTab('home', document.querySelectorAll('.nav-item')[0]);
+            renderProducts(document.getElementById('searchInput').value);
+        }
+
+        function filterProducts() {
+            renderProducts(document.getElementById('searchInput').value);
+        }
+
+        function toggleBookmark(id, event) {
+            if (event) event.stopPropagation();
+            if (bookmarkedIds.includes(id)) {
+                bookmarkedIds = bookmarkedIds.filter(i => i !== id);
+            } else {
+                bookmarkedIds.push(id);
+            }
+            localStorage.setItem('bookmarkedProducts', JSON.stringify(bookmarkedIds));
+            renderProducts(document.getElementById('searchInput').value);
+        }
+
+        function switchTab(tabName, element) {
+            lastActiveTab = tabName;
+            document.querySelectorAll('.section-view').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+
+            if(tabName === 'home') document.getElementById('homeSection').classList.add('active');
+            if(tabName === 'numMail') document.getElementById('numMailSection').classList.add('active');
+            if(tabName === 'deposit') {
+                document.getElementById('depositSection').classList.add('active');
+                renderDepositGateways();
+            }
+            if(tabName === 'proxy') document.getElementById('proxySection').classList.add('active');
+            if(tabName === 'profile') {
+                document.getElementById('profileSection').classList.add('active');
+                renderProfileSection();
+            }
+            if(tabName === 'refund') {
+                document.getElementById('refundPolicySection').classList.add('active');
+            }
+
+            if (element) element.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        renderDepositGateways();
+        updateCurrencyUI();
+        updateAuthUI();
+    </script>
+
+    <!-- ADMIN PANEL LIVE SYNC BRIDGE (Preserves Proxy Items if localStorage has older list) -->
+    <script>
+    (function() {
+        function syncWithAdminPanel() {
+            const savedProducts = localStorage.getItem('fastshop_products');
+            if (savedProducts && typeof products !== 'undefined') {
+                const parsed = JSON.parse(savedProducts);
+                const offer = JSON.parse(localStorage.getItem('fastshop_offer')) || { active: false, percent: 0 };
+                const existingProxyItems = products.filter(p => p.category === 'proxy');
+                const parsedHasProxy = parsed.some(p => p.category === 'proxy');
+
+                products.length = 0;
+                parsed.forEach(item => {
+                    let finalItem = Object.assign({}, item);
+                    if (offer.active && offer.percent > 0) {
+                        finalItem.unitPrice = Number((finalItem.unitPrice * (1 - offer.percent / 100)).toFixed(2));
+                    }
+                    products.push(finalItem);
+                });
+
+                if (!parsedHasProxy && existingProxyItems.length > 0) {
+                    existingProxyItems.forEach(p => products.push(p));
+                }
+            }
+
+            const offerData = JSON.parse(localStorage.getItem('fastshop_offer'));
+            if (offerData) {
+                const noticeSpan = document.querySelector('.notice-left span');
+                if (noticeSpan) {
+                    noticeSpan.innerText = offerData.active && offerData.percent > 0 
+                        ? `🔥 ${offerData.percent}% OFF! ${offerData.bannerText}` 
+                        : offerData.bannerText;
+                }
+            }
+
+            const savedCats = localStorage.getItem('fastshop_mail_categories');
+            const catBar = document.querySelector('.mail-category-bar');
+            if (savedCats && catBar) {
+                const cats = JSON.parse(savedCats);
+                let html = `<button class="mail-cat-btn ${currentMailCategory === 'all' ? 'active' : ''}" onclick="filterMailCategory('all', this)"><i class="fa-solid fa-border-all"></i> All Mail</button>`;
+                cats.forEach(c => {
+                    html += `<button class="mail-cat-btn ${currentMailCategory === c.key ? 'active' : ''}" onclick="filterMailCategory('${c.key}', this)"><i class="${c.icon || 'fa-solid fa-globe'}"></i> ${c.label}</button>`;
+                });
+                catBar.innerHTML = html;
+            }
+
+            if (typeof renderProducts === 'function') {
+                const searchVal = document.getElementById('searchInput') ? document.getElementById('searchInput').value : '';
+                renderProducts(searchVal);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', syncWithAdminPanel);
+        window.addEventListener('storage', syncWithAdminPanel);
+    })();
+    </script>
+</body>
+</html>
